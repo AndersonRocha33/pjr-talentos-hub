@@ -9,10 +9,10 @@ export const Route = createFileRoute("/admin")({
   component: AdminLayout,
 });
 
-const items: { to: string; label: string; icon: typeof Home; exact?: boolean }[] = [
-  { to: "/admin", label: "Início", icon: Home, exact: true },
-  { to: "/admin/posts", label: "Postagens", icon: FileText },
-  { to: "/admin/eventos", label: "Eventos", icon: Calendar },
+const items = [
+  { to: "/admin" as const, label: "Início", icon: Home, exact: true },
+  { to: "/admin/posts" as const, label: "Postagens", icon: FileText, exact: false },
+  { to: "/admin/eventos" as const, label: "Eventos", icon: Calendar, exact: false },
 ];
 
 function AdminLayout() {
