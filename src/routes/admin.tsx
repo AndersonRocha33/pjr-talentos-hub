@@ -9,11 +9,11 @@ export const Route = createFileRoute("/admin")({
   component: AdminLayout,
 });
 
-const items = [
+const items: { to: string; label: string; icon: typeof Home; exact?: boolean }[] = [
   { to: "/admin", label: "Início", icon: Home, exact: true },
   { to: "/admin/posts", label: "Postagens", icon: FileText },
   { to: "/admin/eventos", label: "Eventos", icon: Calendar },
-] as const;
+];
 
 function AdminLayout() {
   const { user, isAdmin, loading } = useAuth();
