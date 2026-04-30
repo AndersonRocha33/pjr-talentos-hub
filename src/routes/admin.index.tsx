@@ -1,0 +1,44 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { FileText, Calendar, Plus } from "lucide-react";
+
+export const Route = createFileRoute("/admin/")({
+  component: AdminHome,
+});
+
+function AdminHome() {
+  const [stats, setStats] = useState({ posts: 0, events: 0 });
+  useEffect(() => {
+    Promise.all([
+      supabase.from("posts").select("*", { count: "exact", head: true }),
+      supabase.from("events").select("*", { count: "exact", head: true }),
+    ]).then(([p, e]) => setStats({ posts: p.count ?? 0, events: e.count ?? 0 }));
+  }, []);
+
+  return (
+    <div>
+      <h1 className="font-display text-3xl text-primary">Bem-vindo ao painel</h1>
+      <p className="text-muted-foreground mt-1">Gerencie postagens e eventos do Colégio PJR.</p>
+
+      <div className="grid sm:grid-cols-2 gap-5 mt-8 max-w-2xl">
+        <div className="rounded-2xl bg-card border border-border p-6">
+          <div className="flex items-center gap-3 text-primary"><FileText className="h-5 w-5" /><span className="text-sm font-semibold">Postagens</span></div>
+          <div className="mt-4 font-display text-4xl text-primary">{stats.posts}</div>
+          <Link to="/admin/posts" className="mt-4 inline-block"><Button variant="outline" size="sm">Gerenciar</Button></Link>
+        </div>
+        <div className="rounded-2xl bg-card border border-border p-6">
+          <div className="flex items-center gap-3 text-primary"><Calendar className="h-5 w-5" /><span className="text-sm font-semibold">Eventos</span></div>
+          <div className="mt-4 font-display text-4xl text-primary">{stats.events}</div>
+          <Link to="/admin/eventos" className="mt-4 inline-block"><Button variant="outline" size="sm">Gerenciar</Button></Link>
+        </div>
+      </div>
+
+      <div className="mt-10 flex gap-3">
+        <Link to="/admin/posts/novo"><Button variant="hero"><Plus className="h-4 w-4" /> Nova postagem</Button></Link>
+        <Link to="/admin/eventos/novo"><Button variant="default"><Plus className="h-4 w-4" /> Novo evento</Button></Link>
+      </div>
+    </div>
+  );
+}
