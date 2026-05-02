@@ -38,7 +38,7 @@ function PostsList() {
           <h1 className="font-display text-3xl text-primary">Postagens</h1>
           <p className="text-muted-foreground text-sm mt-1">Gerencie o blog / dia a dia.</p>
         </div>
-        <Link to="/admin/posts/novo"><Button variant="hero"><Plus className="h-4 w-4" /> Nova postagem</Button></Link>
+        <Link to="/admin/posts/$id" params={{ id: "novo" }}><Button variant="hero"><Plus className="h-4 w-4" /> Nova postagem</Button></Link>
       </div>
 
       <div className="rounded-2xl bg-card border border-border overflow-hidden">

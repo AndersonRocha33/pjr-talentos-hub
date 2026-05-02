@@ -36,8 +36,8 @@ function AdminHome() {
       </div>
 
       <div className="mt-10 flex gap-3">
-        <Link to="/admin/posts/novo"><Button variant="hero"><Plus className="h-4 w-4" /> Nova postagem</Button></Link>
-        <Link to="/admin/eventos/novo"><Button variant="default"><Plus className="h-4 w-4" /> Novo evento</Button></Link>
+        <Link to="/admin/posts/$id" params={{ id: "novo" }}><Button variant="hero"><Plus className="h-4 w-4" /> Nova postagem</Button></Link>
+        <Link to="/admin/eventos/$id" params={{ id: "novo" }}><Button variant="default"><Plus className="h-4 w-4" /> Novo evento</Button></Link>
       </div>
     </div>
   );

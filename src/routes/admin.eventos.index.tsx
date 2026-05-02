@@ -38,7 +38,7 @@ function EventsList() {
           <h1 className="font-display text-3xl text-primary">Eventos</h1>
           <p className="text-muted-foreground text-sm mt-1">Gerencie eventos do dia a dia.</p>
         </div>
-        <Link to="/admin/eventos/novo"><Button variant="hero"><Plus className="h-4 w-4" /> Novo evento</Button></Link>
+        <Link to="/admin/eventos/$id" params={{ id: "novo" }}><Button variant="hero"><Plus className="h-4 w-4" /> Novo evento</Button></Link>
       </div>
 
       <div className="rounded-2xl bg-card border border-border overflow-hidden">
