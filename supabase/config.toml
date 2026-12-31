@@ -8,8 +8,8 @@ site_url = "http://127.0.0.1:4173"
 enable_signup = true
 enable_confirmations = true
 [auth.mfa.totp]
-enroll_enabled = true
-verify_enabled = true
+enroll_enabled = false
+verify_enabled = false
 [auth.rate_limit]
 sign_in_sign_ups = 10
 token_verifications = 10

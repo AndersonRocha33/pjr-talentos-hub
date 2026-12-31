@@ -62,11 +62,7 @@ export const requireSupabaseAuth = createMiddleware({ type: "function" }).server
       throw new Response("Unauthorized: No user ID found in token", { status: 401 });
     }
 
-    if (
-      request.method !== "POST" ||
-      request.headers.get("origin") !== new URL(request.url).origin ||
-      data.claims.aal !== "aal2"
-    )
+    if (request.method !== "POST" || request.headers.get("origin") !== new URL(request.url).origin)
       throw new Response("Forbidden", { status: 403 });
     const { data: role, error: roleError } = await supabase
       .from("user_roles")

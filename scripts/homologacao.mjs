@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { createHmac, randomBytes, randomUUID } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 
 function check(condition, message) {
@@ -39,33 +39,6 @@ const fixture = await admin.storage
   .upload(path, new Blob(["%PDF-1.4\n%%EOF"], { type: "application/pdf" }));
 check(!fixture.error, "Preparação do documento sintético");
 const docs = user.storage.from(bucket);
-const before = await docs.list();
-check(
-  !before.error && !before.data.some((file) => file.name === path),
-  "Documento visível antes de MFA",
-);
-const mfa = user.auth.mfa;
-const enrollment = await mfa.enroll({ factorType: "totp" });
-check(enrollment.data, "Inscrição TOTP");
-
-// RFC 6238, somente com o segredo efêmero gerado para a conta sintética.
-function totp(secret) {
-  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-  const bits = [...secret.replace(/=+$/, "")]
-    .map((char) => alphabet.indexOf(char).toString(2).padStart(5, "0"))
-    .join("");
-  const key = Buffer.from(bits.match(/.{8}/g).map((byte) => parseInt(byte, 2)));
-  const counter = Buffer.alloc(8);
-  counter.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30000)));
-  const digest = createHmac("sha1", key).update(counter).digest();
-  return String((digest.readUInt32BE(digest[19] & 15) & 0x7fffffff) % 1000000).padStart(6, "0");
-}
-const verified = await mfa.challengeAndVerify({
-  factorId: enrollment.data.id,
-  code: totp(enrollment.data.totp.secret),
-});
-check(!verified.error, "Verificação TOTP");
-check((await mfa.getAuthenticatorAssuranceLevel()).data?.currentLevel === "aal2", "Sessão AAL2");
 const signed = await docs.createSignedUrl(path, 60);
 check(
   signed.data?.signedUrl && new URL(signed.data.signedUrl).origin === url,
@@ -74,4 +47,4 @@ check(
 const response = await fetch(signed.data.signedUrl, { redirect: "error" });
 check(response.ok && (await response.text()).startsWith("%PDF"), "Leitura assinada");
 check(!(await user.auth.signOut()).error, "Encerramento de sessão");
-console.log("Cadastro bloqueado, login, MFA, documento privado e logout validados.");
+console.log("Cadastro bloqueado, login por senha, documento privado e logout validados.");

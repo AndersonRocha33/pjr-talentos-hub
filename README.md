@@ -14,7 +14,7 @@ Use Node 24, npm 11, Docker e Supabase CLI. O fluxo de CI usa package-lock.json.
 
 ## Homologação local com Supabase hospedado
 
-Use `.env.homologacao.local` com as variáveis do exemplo preenchidas para o projeto de homologação. A chave secreta do servidor deve ficar apenas em SUPABASE_SERVICE_ROLE_KEY. Inicie com `npm run homologacao`. O painel fica em http://127.0.0.1:4173/admin/login. Use essa URL em Site URL e Redirect URLs para os e-mails padrão do Supabase. Abra o convite no mesmo computador, confirme, cadastre o aplicativo autenticador e defina a senha. Se o convite expirar, solicite um novo link pelo formulário de recuperação.
+Use `.env.homologacao.local` com as variáveis do exemplo preenchidas para o projeto de homologação. A chave secreta do servidor deve ficar apenas em SUPABASE_SERVICE_ROLE_KEY. Inicie com `npm run homologacao`. O painel fica em http://127.0.0.1:4173/admin/login. Use essa URL em Site URL e Redirect URLs para os e-mails padrão do Supabase. Abra o convite no mesmo computador, confirme e defina a senha. Se o convite expirar, solicite um novo link pelo formulário de recuperação.
 
 Encerre a homologação antes do Playwright, que também usa a porta 4173. Execute testes automatizados apenas com dados fictícios e banco descartável. Nunca publique o servidor de desenvolvimento.
 
@@ -22,4 +22,4 @@ Encerre a homologação antes do Playwright, que também usa a porta 4173. Execu
 
 Crie projetos Supabase distintos e Workers separados para homologação e produção. Use variáveis de build e segredos de runtime de cada ambiente, nomes de Worker e domínios exclusivos. Confira a correspondência entre VITE_SUPABASE_URL e SUPABASE_URL. O projeto identificado em config.toml não autoriza deploy. Não publique automaticamente a partir desta branch.
 
-Na homologação, execute o checklist de SECURITY.md e compare telas do site, links, galeria, cadastro de conteúdo, edição e exclusão em desktop e celular. Só promova o mesmo commit após aprovação. Registre versão e responsável. Em falha, restrinja o painel no edge, preserve os dados e corrija por migração incremental. Não reverta para um painel incompatível com MFA.
+Na homologação, execute o checklist de SECURITY.md e compare telas do site, links, galeria, cadastro de conteúdo, edição e exclusão em desktop e celular. Só promova o mesmo commit após aprovação. Registre versão e responsável. Em falha, restrinja o painel no edge, preserve os dados e corrija por migração incremental. Não reverta para um painel incompatível com as políticas vigentes.

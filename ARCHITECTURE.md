@@ -6,11 +6,11 @@ TanStack Router monta as rotas em src/routes. O servidor Start adiciona cabeçal
 |---|---|---|---|---|
 | Ver posts publicados e eventos | sim | sim | sim | sim |
 | Ler papel próprio | não | sim | sim | sim |
-| Ver rascunhos e editar conteúdo | não | não | não | sim |
-| Listar mídia e assinar documentos | não | não | não | sim |
+| Ver rascunhos e editar conteúdo | não | não | sim | sim |
+| Listar mídia e assinar documentos | não | não | sim | sim |
 | Gravar diretamente no Storage ou conceder papel | não | não | não | não |
 
-O papel editor preserva as permissões anteriores. A concessão de papéis ocorre fora da aplicação. A função pjr_private.admin_mfa é invoker e consulta o papel do próprio usuário. A trilha pjr_private.audit usa trigger com caminho de busca fixo. Operações por console podem ter actor nulo e exigem correlação com os registros do operador.
+O papel editor preserva as permissões anteriores. A concessão de papéis ocorre fora da aplicação. A função pjr_private.is_admin é invoker e consulta o papel do próprio usuário. A trilha pjr_private.audit usa trigger com caminho de busca fixo. Operações por console podem ter actor nulo e exigem correlação com os registros do operador.
 
 ## Fluxos de dados
 

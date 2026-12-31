@@ -49,10 +49,10 @@ begin
 end $$;
 reset role;
 set local role authenticated;
-set local request.jwt.claims = '{"sub":"11111111-1111-4111-8111-111111111111","aal":"aal1"}';
+set local request.jwt.claims = '{"sub":"33333333-3333-4333-8333-333333333333","aal":"aal1"}';
 do $$
 begin
- if (select count(*) from public.posts where slug in ('pjr-test-visible','pjr-test-draft')) <> 1 then raise exception 'visibility aal1'; end if;
+ if (select count(*) from public.posts where slug in ('pjr-test-visible','pjr-test-draft')) <> 1 then raise exception 'visibility no role'; end if;
  if (select count(*) from storage.objects where name in ('pjr-test.pdf','pjr-test.png')) <> 0 then raise exception 'storage visibility';end if;
  begin
  insert into storage.objects(bucket_id,name) values ('media','pjr-direct.png');
@@ -62,16 +62,16 @@ begin
  if has_table_privilege(current_user,'public.user_roles','INSERT') then raise exception 'role grant'; end if;
  begin
  insert into public.events(title) values ('forbidden');
- raise exception 'unexpected write aal1';
+ raise exception 'unexpected write no role';
  exception when insufficient_privilege then null;
  end;
 end $$;
 reset role;
 set local role authenticated;
-set local request.jwt.claims = '{"sub":"11111111-1111-4111-8111-111111111111","aal":"aal2"}';
+set local request.jwt.claims = '{"sub":"11111111-1111-4111-8111-111111111111","aal":"aal1"}';
 do $$
 begin
- if (select count(*) from public.posts where slug in ('pjr-test-visible','pjr-test-draft')) <> 2 then raise exception 'visibility aal2'; end if;
+ if (select count(*) from public.posts where slug in ('pjr-test-visible','pjr-test-draft')) <> 2 then raise exception 'visibility admin with password'; end if;
  if (select count(*) from storage.objects where name in ('pjr-test.pdf','pjr-test.png')) <> 2 then raise exception 'storage visibility';end if;
  begin
  insert into storage.objects(bucket_id,name) values ('media','pjr-direct.png');

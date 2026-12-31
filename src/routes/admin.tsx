@@ -1,5 +1,5 @@
 import { Navigate } from "@tanstack/react-router";
-import { AdminChallenge } from "@/components/AdminChallenge";
+import { AdminPassword } from "@/components/AdminPassword";
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
@@ -18,7 +18,7 @@ const items = [
 ];
 
 function AdminLayout() {
-  const { user, isAdmin, verified, loading } = useAuth();
+  const { user, isAdmin, loading } = useAuth();
 
   const path = useRouterState({ select: (s) => s.location.pathname });
 
@@ -52,8 +52,7 @@ function AdminLayout() {
     );
   }
 
-  if (!verified || sessionStorage.getItem("pjr-password"))
-    return <AdminChallenge verified={verified} />;
+  if (sessionStorage.getItem("pjr-password")) return <AdminPassword />;
   if (path === "/admin/login") return <Navigate to="/admin" replace />;
   return (
     <div className="min-h-screen flex bg-secondary/30">

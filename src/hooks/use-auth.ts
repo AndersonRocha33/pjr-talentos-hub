@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { User } from "@supabase/supabase-js";
-const empty = { user: null as User | null, verified: false, isAdmin: false, loading: false };
+const empty = { user: null as User | null, isAdmin: false, loading: false };
 export function useAuth() {
   const [state, set] = useState({ ...empty, loading: true });
   useEffect(() => {
@@ -24,11 +24,9 @@ export function useAuth() {
             .eq("role", "admin")
             .maybeSingle();
           if (error) throw error;
-          const { data: level } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
           if (current === version)
             set({
               user: session.user,
-              verified: level?.currentLevel === "aal2",
               isAdmin: !!role,
               loading: false,
             });
