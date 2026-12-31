@@ -1,5 +1,5 @@
 name: Segurança
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -14,7 +14,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - run: npm ci --no-audit
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
@@ -26,18 +26,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit
       - uses: supabase/setup-cli@v1
         with:
           version: latest
       - run: supabase start > /dev/null
       - run: psql postgresql://postgres:postgres@127.0.0.1:54322/postgres -v ON_ERROR_STOP=1 -f supabase/tests/permissions.sql
+      - name: Homologação descartável de Auth, MFA e Storage
+        run: node scripts/homologacao.mjs
   segredos:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.24.3 git --redact /repo
+      - run: docker run --rm -v "$PWD:/repo:ro" -w /repo zricethezav/gitleaks:v8.24.3 git --redact .
   codeql:
     runs-on: ubuntu-latest
     permissions:
