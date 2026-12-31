@@ -9,7 +9,7 @@ Use Node 24, npm 11, Docker e Supabase CLI. O fluxo de CI usa package-lock.json.
 1. Instale com `npm ci`. Inicie `supabase start` em máquina de desenvolvimento. Não vincule o CLI a produção.
 2. Crie .env.local a partir de .env.example e substitua todos os campos pelos valores da instância local. Confira também variáveis herdadas no shell. Não use o .env antigo para testes. Chaves de serviço ficam exclusivamente no servidor.
 3. Rode `npm run dev -- --host 127.0.0.1 --port 4173`. Use a caixa de e-mail local para ensaiar acesso por convite. As instruções para os modelos de e-mail estão em SECURITY.md.
-4. Rode `npm run typecheck`, `npm test`, `npm run build`, `npx playwright install chromium --only-shell`, `npm run e2e` e `npm audit --audit-level=critical`. Feche o servidor antes do Playwright. Use também `npm run lint` para acompanhar pendências.
+4. Rode `npm run typecheck`, `npm test`, `npm run build`, `npx playwright install chromium --only-shell`, `npm run e2e` e `node scripts/advisories.mjs`. O Playwright serve dist localmente. Compile primeiro com as variáveis de uma instância descartável e feche o servidor de desenvolvimento. Use também `npm run lint` para acompanhar pendências.
 5. No banco local recém-criado execute `psql postgresql://postgres:postgres@127.0.0.1:54322/postgres -v ON_ERROR_STOP=1 -f supabase/tests/permissions.sql`. A suíte usa transação com rollback. Nunca aponte para produção.
 
 ## Entrega
