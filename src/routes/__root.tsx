@@ -31,10 +31,17 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Colégio PJR — Padre João da Rocha | Lapidamos Talentos" },
-      { name: "description", content: "Colégio Padre João da Rocha (PJR) — Educação Infantil, Fundamental e Médio. Tradição, valores e excelência. Educar é conduzir com amor." },
+      {
+        name: "description",
+        content:
+          "Colégio Padre João da Rocha (PJR) — Educação Infantil, Fundamental e Médio. Tradição, valores e excelência. Educar é conduzir com amor.",
+      },
       { name: "author", content: "Colégio PJR" },
       { property: "og:title", content: "Colégio PJR — Lapidamos Talentos" },
-      { property: "og:description", content: "Educação Infantil, Fundamental e Médio com tradição e acolhimento." },
+      {
+        property: "og:description",
+        content: "Educação Infantil, Fundamental e Médio com tradição e acolhimento.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

@@ -26,21 +26,76 @@ export const SEGMENTS = [
 ] as const;
 
 export const MAIN_EVENTS = [
-  { title: "Dia das Mães", month: "Maio", description: "Homenagem das turmas com apresentações e momentos em família." },
-  { title: "Dia dos Pais", month: "Agosto", description: "Celebração com atividades especiais entre pais e filhos." },
-  { title: "7 de Setembro", month: "Setembro", description: "Desfile cívico e atividades sobre cidadania e história do Brasil." },
-  { title: "Dia das Crianças", month: "Outubro", description: "Semana recreativa com brincadeiras, oficinas e muita alegria." },
-  { title: "Dia do Professor", month: "Outubro", description: "Reconhecimento aos educadores que constroem o futuro." },
-  { title: "Dia do Estudante", month: "Agosto", description: "Celebração do protagonismo dos nossos alunos." },
-  { title: "Dia do Trabalho", month: "Maio", description: "Reflexões sobre profissões e dignidade do trabalho." },
-  { title: "Planejamento dos Professores", month: "Janeiro / Julho", description: "Formação continuada e alinhamento pedagógico." },
-  { title: "Formatura ABC", month: "Dezembro", description: "Celebração dos pequenos que dominam a leitura e a escrita." },
-  { title: "Formatura 9º ano", month: "Dezembro", description: "Marco da conclusão do Ensino Fundamental." },
-  { title: "Formatura 3º ano", month: "Dezembro", description: "Despedida emocionante de quem segue para a universidade." },
+  {
+    title: "Dia das Mães",
+    month: "Maio",
+    description: "Homenagem das turmas com apresentações e momentos em família.",
+  },
+  {
+    title: "Dia dos Pais",
+    month: "Agosto",
+    description: "Celebração com atividades especiais entre pais e filhos.",
+  },
+  {
+    title: "7 de Setembro",
+    month: "Setembro",
+    description: "Desfile cívico e atividades sobre cidadania e história do Brasil.",
+  },
+  {
+    title: "Dia das Crianças",
+    month: "Outubro",
+    description: "Semana recreativa com brincadeiras, oficinas e muita alegria.",
+  },
+  {
+    title: "Dia do Professor",
+    month: "Outubro",
+    description: "Reconhecimento aos educadores que constroem o futuro.",
+  },
+  {
+    title: "Dia do Estudante",
+    month: "Agosto",
+    description: "Celebração do protagonismo dos nossos alunos.",
+  },
+  {
+    title: "Dia do Trabalho",
+    month: "Maio",
+    description: "Reflexões sobre profissões e dignidade do trabalho.",
+  },
+  {
+    title: "Planejamento dos Professores",
+    month: "Janeiro / Julho",
+    description: "Formação continuada e alinhamento pedagógico.",
+  },
+  {
+    title: "Formatura ABC",
+    month: "Dezembro",
+    description: "Celebração dos pequenos que dominam a leitura e a escrita.",
+  },
+  {
+    title: "Formatura 9º ano",
+    month: "Dezembro",
+    description: "Marco da conclusão do Ensino Fundamental.",
+  },
+  {
+    title: "Formatura 3º ano",
+    month: "Dezembro",
+    description: "Despedida emocionante de quem segue para a universidade.",
+  },
 ] as const;
 
 export const TESTIMONIALS = [
-  { name: "Família Almeida", quote: "Nossos filhos estudam no PJR há 7 anos. O acolhimento e a qualidade do ensino fazem toda a diferença." },
-  { name: "Família Cavalcante", quote: "Mais que uma escola, é uma extensão da nossa casa. Educação que conduz com amor de verdade." },
-  { name: "Família Sousa", quote: "A formação humana e acadêmica preparou nossa filha para o vestibular e para a vida." },
+  {
+    name: "Família Almeida",
+    quote:
+      "Nossos filhos estudam no PJR há 7 anos. O acolhimento e a qualidade do ensino fazem toda a diferença.",
+  },
+  {
+    name: "Família Cavalcante",
+    quote:
+      "Mais que uma escola, é uma extensão da nossa casa. Educação que conduz com amor de verdade.",
+  },
+  {
+    name: "Família Sousa",
+    quote: "A formação humana e acadêmica preparou nossa filha para o vestibular e para a vida.",
+  },
 ] as const;

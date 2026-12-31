@@ -19,19 +19,39 @@ export function SiteFooter() {
             </div>
           </div>
           <p className="text-sm text-primary-foreground/70 max-w-md leading-relaxed">
-            “Educar é conduzir com amor.” Há décadas formando talentos com base sólida,
-            valores cristãos e excelência pedagógica.
+            “Educar é conduzir com amor.” Há décadas formando talentos com base sólida, valores
+            cristãos e excelência pedagógica.
           </p>
         </div>
 
         <div>
           <h4 className="font-display text-lg mb-4 text-[var(--gold)]">Navegação</h4>
           <ul className="space-y-2 text-sm text-primary-foreground/80">
-            <li><Link to="/sobre" className="hover:text-[var(--gold)]">Sobre a escola</Link></li>
-            <li><Link to="/segmentos" className="hover:text-[var(--gold)]">Segmentos</Link></li>
-            <li><Link to="/eventos" className="hover:text-[var(--gold)]">Eventos</Link></li>
-            <li><Link to="/blog" className="hover:text-[var(--gold)]">Dia a dia</Link></li>
-            <li><Link to="/matriculas" className="hover:text-[var(--gold)]">Matrículas</Link></li>
+            <li>
+              <Link to="/sobre" className="hover:text-[var(--gold)]">
+                Sobre a escola
+              </Link>
+            </li>
+            <li>
+              <Link to="/segmentos" className="hover:text-[var(--gold)]">
+                Segmentos
+              </Link>
+            </li>
+            <li>
+              <Link to="/eventos" className="hover:text-[var(--gold)]">
+                Eventos
+              </Link>
+            </li>
+            <li>
+              <Link to="/blog" className="hover:text-[var(--gold)]">
+                Dia a dia
+              </Link>
+            </li>
+            <li>
+              <Link to="/matriculas" className="hover:text-[var(--gold)]">
+                Matrículas
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -43,16 +63,33 @@ export function SiteFooter() {
               <span>Endereço da escola — Fortaleza/CE</span>
             </li>
             <li>
-              <a href={whatsappLink()} target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-[var(--gold)]">
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 hover:text-[var(--gold)]"
+              >
                 <MessageCircle className="h-4 w-4 text-[var(--gold)]" />
                 (85) 98956-6008
               </a>
             </li>
             <li className="flex gap-3 pt-2">
-              <a href="https://www.instagram.com/colegio_pjr" target="_blank" rel="noreferrer" aria-label="Instagram" className="grid h-9 w-9 place-items-center rounded-md bg-white/10 hover:bg-[var(--gold)] hover:text-primary transition-colors">
+              <a
+                href="https://www.instagram.com/colegio_pjr"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="grid h-9 w-9 place-items-center rounded-md bg-white/10 hover:bg-[var(--gold)] hover:text-primary transition-colors"
+              >
                 <Instagram className="h-4 w-4" />
               </a>
-              <a href="https://www.facebook.com/LapidamosTalentos/" target="_blank" rel="noreferrer" aria-label="Facebook" className="grid h-9 w-9 place-items-center rounded-md bg-white/10 hover:bg-[var(--gold)] hover:text-primary transition-colors">
+              <a
+                href="https://www.facebook.com/LapidamosTalentos/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Facebook"
+                className="grid h-9 w-9 place-items-center rounded-md bg-white/10 hover:bg-[var(--gold)] hover:text-primary transition-colors"
+              >
                 <Facebook className="h-4 w-4" />
               </a>
             </li>
@@ -62,8 +99,12 @@ export function SiteFooter() {
 
       <div className="border-t border-white/10">
         <div className="container mx-auto px-4 md:px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-primary-foreground/60">
-          <p>© {new Date().getFullYear()} Colégio Padre João da Rocha. Todos os direitos reservados.</p>
-          <Link to="/admin" className="hover:text-[var(--gold)]">Área administrativa</Link>
+          <p>
+            © {new Date().getFullYear()} Colégio Padre João da Rocha. Todos os direitos reservados.
+          </p>
+          <Link to="/admin" className="hover:text-[var(--gold)]">
+            Área administrativa
+          </Link>
         </div>
       </div>
     </footer>

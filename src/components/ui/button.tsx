@@ -17,7 +17,8 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         hero: "bg-[var(--gold)] text-[var(--gold-foreground)] shadow-[var(--shadow-gold)] hover:brightness-105 hover:-translate-y-0.5 transition-all font-semibold",
-        whatsapp: "bg-[var(--whatsapp)] text-white shadow-md hover:brightness-110 transition-all font-semibold",
+        whatsapp:
+          "bg-[var(--whatsapp)] text-white shadow-md hover:brightness-110 transition-all font-semibold",
         outlineLight: "border border-white/40 bg-white/0 text-white hover:bg-white/10",
       },
       size: {
