@@ -4,7 +4,8 @@ enable_signup = false
 minimum_password_length = 14
 site_url = "http://127.0.0.1:4173"
 [auth.email]
-enable_signup = false
+# Keep the email provider active. Global auth.enable_signup blocks public registration.
+enable_signup = true
 enable_confirmations = true
 [auth.mfa.totp]
 enroll_enabled = true

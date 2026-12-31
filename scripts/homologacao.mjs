@@ -31,7 +31,7 @@ const user_id = account.data.user.id;
 const role = await admin.from("user_roles").insert({ user_id, role: "admin" });
 check(!role.error, "Atribuição de papel");
 const login = await user.auth.signInWithPassword({ email, password });
-check(login.data.session, "Login local");
+check(login.data.session, "Login local " + login.error?.code);
 const bucket = "documents";
 const path = randomUUID() + ".pdf";
 const fixture = await admin.storage
