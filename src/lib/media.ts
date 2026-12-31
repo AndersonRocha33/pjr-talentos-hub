@@ -6,7 +6,7 @@ import { z } from "zod";
 
 const upload = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: FormData) => input)
+  .validator((input: FormData) => input)
   .handler(async ({ data }) => {
     const folder = z.enum(["events", "posts"]).parse(data.get("folder"));
     const file = data.get("file");
