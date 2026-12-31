@@ -1,7 +1,6 @@
 import { z } from "zod";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,20 +13,31 @@ export const Route = createFileRoute("/admin/login")({
   component: LoginPage,
 });
 
+type EmailLink =
+  | { token_hash: string; type: "invite" | "recovery" }
+  | { access_token: string; refresh_token: string };
+
 function LoginPage() {
   const [reset, setReset] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [link, setLink] = useState<{ token_hash: string; type: "invite" | "recovery" }>();
+  const [link, setLink] = useState<EmailLink>();
   useEffect(() => {
     const params = new URLSearchParams(location.hash.slice(1));
-    const type = params.get("type"),
-      token_hash = params.get("token_hash");
-    if (token_hash && (type === "invite" || type === "recovery")) {
-      history.replaceState(history.state, "", location.pathname);
-      setLink({ type, token_hash });
+    const type = params.get("type");
+    const token_hash = params.get("token_hash");
+    const access_token = params.get("access_token");
+    const refresh_token = params.get("refresh_token");
+    if (!location.hash) return;
+    history.replaceState(history.state, "", location.pathname);
+    if (!params.has("error") && (type === "invite" || type === "recovery")) {
+      if (token_hash && !access_token && !refresh_token) return setLink({ type, token_hash });
+      if (access_token && refresh_token && !token_hash) {
+        return setLink({ access_token, refresh_token });
+      }
     }
+    toast.error("Link inválido ou expirado. Solicite um novo link.");
   }, []);
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -35,7 +45,10 @@ function LoginPage() {
     try {
       if (link) {
         sessionStorage.setItem("pjr-password", "1");
-        const { error } = await supabase.auth.verifyOtp(link);
+        const { error } =
+          "token_hash" in link
+            ? await supabase.auth.verifyOtp(link)
+            : await supabase.auth.setSession(link);
         if (error) throw error;
       } else if (reset) {
         await supabase.auth.resetPasswordForEmail(z.string().email().parse(email.trim()), {
@@ -52,6 +65,7 @@ function LoginPage() {
       }
     } catch {
       sessionStorage.removeItem("pjr-password");
+      setLink(undefined);
       toast.error("Não foi possível autenticar. Confira os dados ou solicite um novo link.");
     } finally {
       setLoading(false);

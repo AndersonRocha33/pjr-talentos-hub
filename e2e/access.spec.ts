@@ -18,6 +18,18 @@ for (const width of [375, 1366]) {
 }
 
 for (const type of ["invite", "recovery"]) {
+  test("link padrão do Supabase para " + type, async ({ page }) => {
+    const authRequests: string[] = [];
+    await page.route("**/*", (route) => {
+      const url = new URL(route.request().url());
+      if (url.pathname.startsWith("/auth/v1/")) authRequests.push(url.pathname);
+      return url.origin === "http://127.0.0.1:4173" ? route.continue() : route.abort();
+    });
+    await page.goto("/admin/login#access_token=ficticio&refresh_token=ficticio&type=" + type);
+    await expect(page.getByRole("button", { name: "Continuar" })).toBeVisible();
+    await expect(page).toHaveURL("http://127.0.0.1:4173/admin/login");
+    expect(authRequests).toEqual([]);
+  });
   test("confirmação explícita de " + type, async ({ page }) => {
     await page.route("**/*", (route) =>
       new URL(route.request().url()).origin === "http://127.0.0.1:4173"
