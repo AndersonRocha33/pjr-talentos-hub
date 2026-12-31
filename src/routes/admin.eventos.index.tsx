@@ -9,7 +9,13 @@ export const Route = createFileRoute("/admin/eventos/")({
   component: EventsList,
 });
 
-type Ev = { id: string; title: string; event_date: string | null; category: "principal" | "dia_a_dia"; featured: boolean };
+type Ev = {
+  id: string;
+  title: string;
+  event_date: string | null;
+  category: "principal" | "dia_a_dia";
+  featured: boolean;
+};
 
 function EventsList() {
   const [items, setItems] = useState<Ev[]>([]);
@@ -17,16 +23,21 @@ function EventsList() {
 
   async function load() {
     setLoading(true);
-    const { data } = await supabase.from("events").select("id,title,event_date,category,featured").order("event_date", { ascending: false, nullsFirst: false });
+    const { data } = await supabase
+      .from("events")
+      .select("id,title,event_date,category,featured")
+      .order("event_date", { ascending: false, nullsFirst: false });
     setItems((data ?? []) as Ev[]);
     setLoading(false);
   }
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load();
+  }, []);
 
   async function remove(id: string) {
     if (!confirm("Excluir este evento?")) return;
-    const { error } = await supabase.from("events").delete().eq("id", id);
-    if (error) return toast.error(error.message);
+    const { error } = await supabase.from("events").delete().eq("id", id).select("id").single();
+    if (error) return toast.error("Operação indisponível. Confira sua sessão.");
     toast.success("Evento excluído");
     load();
   }
@@ -38,7 +49,11 @@ function EventsList() {
           <h1 className="font-display text-3xl text-primary">Eventos</h1>
           <p className="text-muted-foreground text-sm mt-1">Gerencie eventos do dia a dia.</p>
         </div>
-        <Link to="/admin/eventos/$id" params={{ id: "novo" }}><Button variant="hero"><Plus className="h-4 w-4" /> Novo evento</Button></Link>
+        <Link to="/admin/eventos/$id" params={{ id: "novo" }}>
+          <Button variant="hero">
+            <Plus className="h-4 w-4" /> Novo evento
+          </Button>
+        </Link>
       </div>
 
       <div className="rounded-2xl bg-card border border-border overflow-hidden">
@@ -61,11 +76,15 @@ function EventsList() {
                 <tr key={e.id} className="border-t border-border">
                   <td className="px-5 py-3">
                     <div className="font-medium text-primary flex items-center gap-2">
-                      {e.featured && <Star className="h-3.5 w-3.5 text-[var(--gold)] fill-[var(--gold)]" />}
+                      {e.featured && (
+                        <Star className="h-3.5 w-3.5 text-[var(--gold)] fill-[var(--gold)]" />
+                      )}
                       {e.title}
                     </div>
                   </td>
-                  <td className="px-5 py-3 text-muted-foreground hidden md:table-cell">{e.event_date ? new Date(e.event_date).toLocaleDateString("pt-BR") : "—"}</td>
+                  <td className="px-5 py-3 text-muted-foreground hidden md:table-cell">
+                    {e.event_date ? new Date(e.event_date).toLocaleDateString("pt-BR") : "—"}
+                  </td>
                   <td className="px-5 py-3">
                     <span className="inline-block px-2 py-0.5 rounded-full text-xs bg-secondary text-secondary-foreground">
                       {e.category === "principal" ? "Principal" : "Dia a dia"}
@@ -74,9 +93,13 @@ function EventsList() {
                   <td className="px-5 py-3 text-right">
                     <div className="inline-flex gap-1">
                       <Link to="/admin/eventos/$id" params={{ id: e.id }}>
-                        <Button size="icon" variant="ghost"><Pencil className="h-4 w-4" /></Button>
+                        <Button size="icon" variant="ghost">
+                          <Pencil className="h-4 w-4" />
+                        </Button>
                       </Link>
-                      <Button size="icon" variant="ghost" onClick={() => remove(e.id)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                      <Button size="icon" variant="ghost" onClick={() => remove(e.id)}>
+                        <Trash2 className="h-4 w-4 text-destructive" />
+                      </Button>
                     </div>
                   </td>
                 </tr>

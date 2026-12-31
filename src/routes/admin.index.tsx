@@ -24,20 +24,42 @@ function AdminHome() {
 
       <div className="grid sm:grid-cols-2 gap-5 mt-8 max-w-2xl">
         <div className="rounded-2xl bg-card border border-border p-6">
-          <div className="flex items-center gap-3 text-primary"><FileText className="h-5 w-5" /><span className="text-sm font-semibold">Postagens</span></div>
+          <div className="flex items-center gap-3 text-primary">
+            <FileText className="h-5 w-5" />
+            <span className="text-sm font-semibold">Postagens</span>
+          </div>
           <div className="mt-4 font-display text-4xl text-primary">{stats.posts}</div>
-          <Link to="/admin/posts" className="mt-4 inline-block"><Button variant="outline" size="sm">Gerenciar</Button></Link>
+          <Link to="/admin/posts" className="mt-4 inline-block">
+            <Button variant="outline" size="sm">
+              Gerenciar
+            </Button>
+          </Link>
         </div>
         <div className="rounded-2xl bg-card border border-border p-6">
-          <div className="flex items-center gap-3 text-primary"><Calendar className="h-5 w-5" /><span className="text-sm font-semibold">Eventos</span></div>
+          <div className="flex items-center gap-3 text-primary">
+            <Calendar className="h-5 w-5" />
+            <span className="text-sm font-semibold">Eventos</span>
+          </div>
           <div className="mt-4 font-display text-4xl text-primary">{stats.events}</div>
-          <Link to="/admin/eventos" className="mt-4 inline-block"><Button variant="outline" size="sm">Gerenciar</Button></Link>
+          <Link to="/admin/eventos" className="mt-4 inline-block">
+            <Button variant="outline" size="sm">
+              Gerenciar
+            </Button>
+          </Link>
         </div>
       </div>
 
       <div className="mt-10 flex gap-3">
-        <Link to="/admin/posts/$id" params={{ id: "novo" }}><Button variant="hero"><Plus className="h-4 w-4" /> Nova postagem</Button></Link>
-        <Link to="/admin/eventos/$id" params={{ id: "novo" }}><Button variant="default"><Plus className="h-4 w-4" /> Novo evento</Button></Link>
+        <Link to="/admin/posts/$id" params={{ id: "novo" }}>
+          <Button variant="hero">
+            <Plus className="h-4 w-4" /> Nova postagem
+          </Button>
+        </Link>
+        <Link to="/admin/eventos/$id" params={{ id: "novo" }}>
+          <Button variant="default">
+            <Plus className="h-4 w-4" /> Novo evento
+          </Button>
+        </Link>
       </div>
     </div>
   );
