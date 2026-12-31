@@ -1,5 +1,12 @@
 # Operação segura
 
+## Homologação com privilégios explícitos
+
+Manter desligada a opção de conceder acesso automático às novas tabelas na Data API.
+A migração 20270101000000 explicita permissões para as tabelas da aplicação e preserva RLS.
+Antes de aplicar em ambientes existentes, registrar os privilégios de tabela, coluna e esquema.
+Para reverter, restringir o painel e restaurar apenas os privilégios alterados usando o registro anterior em uma nova migração. Em instância descartável, recriar a base até a versão anterior. Não remover tabelas nem revogar privilégios compartilhados do esquema public.
+
 ## Bloqueios antes de publicar
 
 1. Criar homologação sem dados reais. Validar recuperação de acesso com dois responsáveis independentes. Aplicar migrações em ordem apenas em banco aprovado. A nova migração altera políticas e limita novos uploads. Não modifica os posts ou arquivos existentes. Confirmar que o bucket documents não existe antes da implantação.

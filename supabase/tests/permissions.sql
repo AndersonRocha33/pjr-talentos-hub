@@ -1,4 +1,11 @@
 begin;
+do $$ begin
+ if not has_table_privilege('authenticated','public.user_roles','SELECT')
+    or not has_column_privilege('authenticated','public.events','title','UPDATE')
+    or not has_table_privilege('anon','public.posts','SELECT')
+    or not has_table_privilege('service_role','public.user_roles','INSERT')
+ then raise exception 'missing explicit API privileges'; end if;
+end $$;
 insert into auth.users(id,email) values ('11111111-1111-4111-8111-111111111111','admin@example.invalid'),('22222222-2222-4222-8222-222222222222','editor@example.invalid');
 insert into public.user_roles(user_id,role) values ('11111111-1111-4111-8111-111111111111','admin'),('22222222-2222-4222-8222-222222222222','editor');
 insert into public.posts(title,slug,content,published) values ('Test','pjr-test-draft','test',false),('Test','pjr-test-visible','test',true);
