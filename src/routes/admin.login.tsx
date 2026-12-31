@@ -19,6 +19,7 @@ type EmailLink =
 
 function LoginPage() {
   const [reset, setReset] = useState(false);
+  const [notice, setNotice] = useState<{ role: "alert" | "status"; text: string }>();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -41,6 +42,7 @@ function LoginPage() {
   }, []);
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    setNotice(undefined);
     setLoading(true);
     try {
       if (link) {
@@ -51,10 +53,28 @@ function LoginPage() {
             : await supabase.auth.setSession(link);
         if (error) throw error;
       } else if (reset) {
-        await supabase.auth.resetPasswordForEmail(z.string().email().parse(email.trim()), {
-          redirectTo: location.origin + "/admin/login",
+        const { error } = await supabase.auth.resetPasswordForEmail(
+          z.string().email().parse(email.trim()),
+          {
+            redirectTo: location.origin + "/admin/login",
+          },
+        );
+        if (
+          error?.status === 429 ||
+          error?.code === "over_email_send_rate_limit" ||
+          error?.code === "over_request_rate_limit"
+        ) {
+          setNotice({
+            role: "alert",
+            text: "Limite de envios atingido. Aguarde antes de tentar novamente. Confira também o último e-mail recebido.",
+          });
+          return;
+        }
+        if (error) throw error;
+        setNotice({
+          role: "status",
+          text: "Se a conta estiver habilitada, procure por “Reset your password” na caixa de entrada e no lixo eletrônico. Use o link mais recente.",
         });
-        toast.success("Se a conta estiver habilitada, confira seu e-mail.");
         setReset(false);
       } else {
         const { error } = await supabase.auth.signInWithPassword({
@@ -64,6 +84,13 @@ function LoginPage() {
         if (error) throw error;
       }
     } catch {
+      if (reset && !link) {
+        setNotice({
+          role: "alert",
+          text: "Não foi possível solicitar a recuperação. Confira o e-mail informado e tente novamente mais tarde.",
+        });
+        return;
+      }
       sessionStorage.removeItem("pjr-password");
       setLink(undefined);
       toast.error("Não foi possível autenticar. Confira os dados ou solicite um novo link.");
@@ -92,6 +119,11 @@ function LoginPage() {
         </h1>
         <p className="text-sm text-muted-foreground mt-1">Acesso exclusivo por convite.</p>
         <form onSubmit={submit} className="mt-6 space-y-4">
+          {notice && (
+            <p role={notice.role} className="text-sm">
+              {notice.text}
+            </p>
+          )}
           {!link && (
             <>
               <Label htmlFor="email">E-mail</Label>
@@ -101,7 +133,11 @@ function LoginPage() {
                 required
                 autoComplete="username"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                disabled={loading}
+                onChange={(e) => {
+                  setNotice(undefined);
+                  setEmail(e.target.value);
+                }}
               />
               {!reset && (
                 <>
@@ -124,7 +160,9 @@ function LoginPage() {
           {!link && (
             <button
               type="button"
+              disabled={loading}
               onClick={() => {
+                setNotice(undefined);
                 setPassword("");
                 setReset(!reset);
               }}

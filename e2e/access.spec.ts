@@ -41,3 +41,33 @@ for (const type of ["invite", "recovery"]) {
     await expect(page).toHaveURL("http://127.0.0.1:4173/admin/login");
   });
 }
+
+for (const [status, message] of [
+  [429, "Limite de envios atingido"],
+  [400, "Não foi possível solicitar a recuperação"],
+  [200, "Reset your password"],
+] as const) {
+  test("recuperação de senha com resposta " + status, async ({ page }) => {
+    await page.route("**/*", (route) => {
+      const url = new URL(route.request().url());
+      if (url.pathname === "/auth/v1/recover") {
+        return route.fulfill({
+          status,
+          json: status === 200 ? {} : { msg: "Erro" },
+          headers: { "access-control-allow-origin": "*" },
+        });
+      }
+      return url.origin === "http://127.0.0.1:4173" ? route.continue() : route.abort();
+    });
+    await page.goto("/admin/login");
+    await page.getByText("Esqueci minha senha").click();
+    await page.getByLabel("E-mail").fill("teste@example.com");
+    await page.getByRole("button", { name: "Enviar link" }).click();
+    await expect(page.locator("form").getByRole(status === 200 ? "status" : "alert")).toContainText(
+      message,
+    );
+    await expect(page.getByRole("button", { name: "Enviar link" })).toHaveCount(
+      status === 200 ? 0 : 1,
+    );
+  });
+}
