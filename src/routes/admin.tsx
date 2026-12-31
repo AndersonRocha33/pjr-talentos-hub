@@ -1,4 +1,6 @@
-import { createFileRoute, Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Navigate } from "@tanstack/react-router";
+import { AdminChallenge } from "@/components/AdminChallenge";
+import { createFileRoute, Link, Outlet,  useRouterState } from "@tanstack/react-router";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -16,27 +18,15 @@ const items = [
 ];
 
 function AdminLayout() {
-  const { user, isAdmin, loading } = useAuth();
-  const nav = useNavigate();
+  const { user, isAdmin, verified, loading } = useAuth();
+
   const path = useRouterState({ select: (s) => s.location.pathname });
 
   if (loading) {
     return <div className="min-h-screen grid place-items-center text-muted-foreground">Carregando…</div>;
   }
 
-  if (!user) {
-    if (path !== "/admin/login") {
-      nav({ to: "/admin/login" });
-      return null;
-    }
-    return <Outlet />;
-  }
-
-  if (path === "/admin/login") {
-    nav({ to: "/admin" });
-    return null;
-  }
-
+  if (!user) return path === "/admin/login" ? <Outlet /> : <Navigate to="/admin/login" replace />;
   if (!isAdmin) {
     return (
       <div className="min-h-screen grid place-items-center px-4">
@@ -60,6 +50,8 @@ function AdminLayout() {
     );
   }
 
+  if (!verified || sessionStorage.getItem("pjr-password")) return <AdminChallenge verified={verified} />;
+  if(path === "/admin/login") return <Navigate to="/admin" replace />;
   return (
     <div className="min-h-screen flex bg-secondary/30">
       <aside className="w-64 bg-primary text-primary-foreground hidden md:flex flex-col">

@@ -1,50 +1,29 @@
-import { useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import type { Session, User } from "@supabase/supabase-js";
-
-export function useAuth() {
-  const [session, setSession] = useState<Session | null>(null);
-  const [user, setUser] = useState<User | null>(null);
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
-      setSession(s);
-      setUser(s?.user ?? null);
-      if (s?.user) {
-        // defer to avoid auth deadlock
-        setTimeout(async () => {
-          const { data } = await supabase
-            .from("user_roles")
-            .select("role")
-            .eq("user_id", s.user.id)
-            .eq("role", "admin")
-            .maybeSingle();
-          setIsAdmin(!!data);
-        }, 0);
-      } else {
-        setIsAdmin(false);
-      }
-    });
-
-    supabase.auth.getSession().then(async ({ data: { session: s } }) => {
-      setSession(s);
-      setUser(s?.user ?? null);
-      if (s?.user) {
-        const { data } = await supabase
-          .from("user_roles")
-          .select("role")
-          .eq("user_id", s.user.id)
-          .eq("role", "admin")
-          .maybeSingle();
-        setIsAdmin(!!data);
-      }
-      setLoading(false);
-    });
-
-    return () => sub.subscription.unsubscribe();
-  }, []);
-
-  return { session, user, isAdmin, loading };
+import {useEffect,useState} from "react";
+import {supabase} from "@/integrations/supabase/client";
+import type {User} from "@supabase/supabase-js";
+const empty={user:null as User|null, verified:false,isAdmin:false,loading:false};
+export function useAuth(){
+ const [state,set]=useState({...empty,loading:true});
+ useEffect(()=>{
+ let version=0;
+ const {data}=supabase.auth.onAuthStateChange((event,session)=>{
+ const current=++version;
+ if(!session){
+ if(event==="SIGNED_OUT") sessionStorage.removeItem("pjr-password");
+ set(empty);return;
+ }
+ set(old=>old.user?.id===session.user.id?old:{...empty,loading:true});
+ setTimeout(async()=>{
+ if(version!==current)return;
+ try{
+ const {data:role,error}=await supabase.from("user_roles").select("role").eq("user_id",session.user.id).eq("role","admin").maybeSingle();
+ if(error) throw error;
+ const {data:level}=await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+ if(current===version)set({user:session.user,verified:level?.currentLevel==="aal2",isAdmin:!!role,loading:false});
+ }catch{if(version===current)set({...empty,user:session.user})}
+ },0);
+ });
+ return ()=>{version++;data.subscription.unsubscribe()};
+ },[]);
+ return state;
 }

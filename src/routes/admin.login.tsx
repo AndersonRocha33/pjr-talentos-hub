@@ -1,4 +1,6 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import {z} from "zod";
+import {useEffect} from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -13,40 +15,39 @@ export const Route = createFileRoute("/admin/login")({
 });
 
 function LoginPage() {
-  const nav = useNavigate();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [name, setName] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  async function submit(e: React.FormEvent) {
+  const [reset,setReset]=useState(false);
+  const [email,setEmail]=useState("");
+  const [password,setPassword]=useState("");
+  const [loading,setLoading]=useState(false);
+  const [link,setLink]=useState<{token_hash:string,type:"invite"|"recovery"}>();
+  useEffect(()=>{
+    const params=new URLSearchParams(location.hash.slice(1));
+    const type=params.get("type"), token_hash=params.get("token_hash");
+    if(token_hash && (type==="invite" || type==="recovery")){
+      history.replaceState(history.state,"",location.pathname);
+      setLink({type,token_hash});
+    }
+  },[]);
+  async function submit(e: React.FormEvent){
     e.preventDefault();
     setLoading(true);
     try {
-      if (mode === "signin") {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        toast.success("Bem-vindo de volta!");
-        nav({ to: "/admin" });
+      if(link){
+        sessionStorage.setItem("pjr-password","1");
+        const {error}=await supabase.auth.verifyOtp(link);
+        if(error) throw error;
+      } else if(reset){
+        await supabase.auth.resetPasswordForEmail(z.string().email().parse(email.trim()),{redirectTo:location.origin+"/admin/login"});
+        toast.success("Se a conta estiver habilitada, confira seu e-mail.");
+        setReset(false);
       } else {
-        const { error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            emailRedirectTo: `${window.location.origin}/admin`,
-            data: { display_name: name },
-          },
-        });
-        if (error) throw error;
-        toast.success("Conta criada! Solicite a um admin para conceder permissão.");
-        setMode("signin");
+        const {error}=await supabase.auth.signInWithPassword({email:z.string().email().parse(email.trim()),password});
+        if(error) throw error;
       }
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Erro ao autenticar");
-    } finally {
-      setLoading(false);
-    }
+    } catch {
+      sessionStorage.removeItem("pjr-password");
+      toast.error("Não foi possível autenticar. Confira os dados ou solicite um novo link.");
+    } finally {setLoading(false)}
   }
 
   return (
@@ -62,41 +63,14 @@ function LoginPage() {
           </div>
         </Link>
 
-        <h1 className="font-display text-2xl text-primary">{mode === "signin" ? "Entrar" : "Criar conta"}</h1>
-        <p className="text-sm text-muted-foreground mt-1">
-          {mode === "signin" ? "Acesse com suas credenciais." : "Cadastre-se para acessar o painel."}
-        </p>
-
+        <h1 className="font-display text-2xl text-primary">{link?"Confirmar acesso":reset?"Recuperar senha":"Entrar"}</h1>
+        <p className="text-sm text-muted-foreground mt-1">Acesso exclusivo por convite.</p>
         <form onSubmit={submit} className="mt-6 space-y-4">
-          {mode === "signup" && (
-            <div>
-              <Label htmlFor="name">Nome</Label>
-              <Input id="name" required value={name} onChange={(e) => setName(e.target.value)} />
-            </div>
-          )}
-          <div>
-            <Label htmlFor="email">E-mail</Label>
-            <Input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-          </div>
-          <div>
-            <Label htmlFor="password">Senha</Label>
-            <Input id="password" type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} />
-          </div>
-          <Button type="submit" className="w-full" size="lg" disabled={loading}>
-            {loading ? "Aguarde…" : mode === "signin" ? "Entrar" : "Criar conta"}
-          </Button>
+        {!link && <><Label htmlFor="email">E-mail</Label><Input id="email" type="email" required autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)}/>
+        {!reset && <><Label htmlFor="password">Senha</Label><Input id="password" type="password" autoComplete="current-password" required value={password} onChange={e=>setPassword(e.target.value)}/></>}</>}
+        <Button disabled={loading} className="w-full">{link?"Continuar":reset?"Enviar link":"Entrar"}</Button>
+        {!link && <button type="button" onClick={()=>{setPassword("");setReset(!reset)}}>{reset?"Voltar":"Esqueci minha senha"}</button>}
         </form>
-
-        <button
-          onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-          className="mt-5 text-sm text-muted-foreground hover:text-primary w-full text-center"
-        >
-          {mode === "signin" ? "Não tem conta? Cadastre-se" : "Já tem conta? Entrar"}
-        </button>
-
-        <Link to="/" className="mt-6 block text-center text-xs text-muted-foreground hover:text-primary">
-          ← Voltar ao site
-        </Link>
       </div>
     </div>
   );
