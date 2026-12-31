@@ -12,6 +12,15 @@ for (const width of [375, 1366]) {
     await expect(page.getByLabel("E-mail")).toBeVisible();
     expect(errors).toEqual([]);
     await expect(page.getByText("Criar conta")).toHaveCount(0);
+    const password = page.getByLabel("Senha", { exact: true });
+    await expect(password).toHaveAttribute("type", "password");
+    await password.fill("exemplo");
+    await page.getByRole("button", { name: "Ver senha" }).click();
+    await expect(password).toHaveAttribute("type", "text");
+    await expect(password).toHaveValue("exemplo");
+    await page.getByRole("button", { name: "Ocultar senha" }).click();
+    await expect(password).toHaveAttribute("type", "password");
+    await expect(password).toHaveValue("exemplo");
     await page.getByText("Esqueci minha senha").click();
     await expect(page.getByRole("button", { name: "Enviar link" })).toBeVisible();
   });

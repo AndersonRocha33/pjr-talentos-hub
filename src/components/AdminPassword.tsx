@@ -2,7 +2,7 @@ import { useState } from "react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/PasswordInput";
 import { toast } from "sonner";
 
 export function AdminPassword() {
@@ -32,9 +32,8 @@ export function AdminPassword() {
         className="w-full max-w-md rounded-3xl bg-card p-8 shadow-2xl space-y-4"
       >
         <h1 className="font-display text-2xl text-primary">Definir nova senha</h1>
-        <Input
+        <PasswordInput
           aria-label="Nova senha"
-          type="password"
           autoComplete="new-password"
           required
           minLength={14}
