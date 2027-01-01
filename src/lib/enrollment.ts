@@ -7,7 +7,7 @@ export const enrollmentRequest = z.strictObject({
     .min(2)
     .max(100)
     .regex(/\p{L}/u)
-    .regex(/^[^\u0000-\u001f\u007f]+$/),
+    .regex(/^\P{Cc}+$/u),
   phone: z
     .string()
     .trim()

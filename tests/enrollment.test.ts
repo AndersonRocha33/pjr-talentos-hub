@@ -20,6 +20,7 @@ test("recusa pedidos inválidos ou com campos administrativos", () => {
     { phone: "123" },
     { phone: "11abcd000000001" },
     { name: "   " },
+    { name: "Teste\nTeste" },
     { consent: false },
     { website: "spam" },
     { question: "a".repeat(401) },

@@ -1,5 +1,34 @@
 import { test, expect } from "@playwright/test";
 
+test("pedido de retorno exige autorização e não compartilha o contato no WhatsApp", async ({
+  page,
+}) => {
+  await page.context().route("**/*", (route) => {
+    const request = route.request();
+    return request.method() === "GET" && new URL(request.url()).origin === "http://127.0.0.1:4173"
+      ? route.continue()
+      : route.abort();
+  });
+  await page.goto("/matriculas");
+  const form = page.getByRole("form", { name: "Consultar vagas" });
+  await form.getByLabel("Etapa de ensino").selectOption({ label: "Ensino Fundamental" });
+  await form.getByLabel("Nome do responsável").fill("Contato fictício");
+  await form.getByLabel("Telefone com DDD").fill("11000000001");
+  await form.getByText("Enviar solicitação").click();
+  await expect(form.locator("input:invalid")).toHaveCount(1);
+  await form.getByRole("checkbox").check();
+  await form.getByLabel("Telefone com DDD").fill("12");
+  await form.getByText("Enviar solicitação").click();
+  await expect(form.getByRole("alert")).toContainText("DDD");
+  await form.getByLabel("Telefone com DDD").fill("11000000001");
+  await form.getByLabel("Conversar pelo WhatsApp").check();
+  await form.getByText("Revisar mensagem").click();
+  const link = form.getByRole("link", { name: "Abrir WhatsApp" });
+  await expect(link).toBeVisible();
+  const text = new URL((await link.getAttribute("href"))!).searchParams.get("text");
+  expect(text).not.toMatch(/Contato fictício|11000000001/);
+});
+
 for (const width of [375, 1366]) {
   for (const path of ["/contato", "/matriculas"]) {
     test(path + " prepara consulta por WhatsApp em " + width, async ({ page }) => {
