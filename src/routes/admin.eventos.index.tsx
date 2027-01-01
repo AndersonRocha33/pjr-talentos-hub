@@ -77,7 +77,7 @@ function EventsList() {
                   <td className="px-5 py-3">
                     <div className="font-medium text-primary flex items-center gap-2">
                       {e.featured && (
-                        <Star className="h-3.5 w-3.5 text-[var(--gold)] fill-[var(--gold)]" />
+                        <Star className="h-3.5 w-3.5 text-[var(--highlight)] fill-[var(--highlight)]" />
                       )}
                       {e.title}
                     </div>

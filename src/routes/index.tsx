@@ -40,16 +40,16 @@ function HomePage() {
         <div className="absolute inset-0 opacity-[0.07] bg-[radial-gradient(circle_at_2px_2px,white_1.5px,transparent_0)] [background-size:28px_28px]" />
         <div className="container relative mx-auto px-4 md:px-6 py-20 md:py-28 grid lg:grid-cols-2 gap-12 items-center">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-[var(--gold)] border border-white/15">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-[var(--highlight)] border border-white/15">
               <Sparkles className="h-3.5 w-3.5" /> Matrículas abertas
             </span>
             <h1 className="mt-6 font-display text-4xl md:text-6xl font-semibold leading-[1.05]">
               Colégio PJR <br />
-              <span className="text-gradient-gold">Lapidamos Talentos</span>
+              <span className="text-white">Lapidamos Talentos</span>
             </h1>
             <p className="mt-5 text-base md:text-lg text-primary-foreground/80 max-w-xl leading-relaxed">
               Da Educação Infantil ao Ensino Médio, unimos valores cristãos e excelência pedagógica.{" "}
-              <em className="text-[var(--gold)] not-italic">Educar é conduzir com amor.</em>
+              <em className="text-[var(--highlight)] not-italic">Educar é conduzir com amor.</em>
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={whatsappLink()} target="_blank" rel="noreferrer">
@@ -65,10 +65,10 @@ function HomePage() {
             </div>
             <div className="mt-10 flex items-center gap-6 text-sm text-primary-foreground/70">
               <div className="flex items-center gap-2">
-                <Award className="h-4 w-4 text-[var(--gold)]" /> Tradição e excelência
+                <Award className="h-4 w-4 text-[var(--highlight)]" /> Tradição e excelência
               </div>
               <div className="hidden md:flex items-center gap-2">
-                <Heart className="h-4 w-4 text-[var(--gold)]" /> Acolhimento familiar
+                <Heart className="h-4 w-4 text-[var(--highlight)]" /> Acolhimento familiar
               </div>
             </div>
           </div>
@@ -76,10 +76,10 @@ function HomePage() {
           <div className="relative">
             <div className="aspect-[4/5] rounded-3xl bg-gradient-to-br from-white/10 to-white/0 border border-white/15 shadow-[var(--shadow-elegant)] backdrop-blur-sm grid place-items-center overflow-hidden">
               <div className="text-center px-8">
-                <div className="mx-auto h-24 w-24 rounded-full grid place-items-center bg-[var(--gold)]/15 border border-[var(--gold)]/30 mb-6">
-                  <BookOpen className="h-10 w-10 text-[var(--gold)]" />
+                <div className="mx-auto h-24 w-24 rounded-full grid place-items-center bg-[var(--highlight)]/15 border border-[var(--highlight)]/30 mb-6">
+                  <BookOpen className="h-10 w-10 text-[var(--highlight)]" />
                 </div>
-                <p className="font-display text-2xl text-[var(--gold)] mb-2">
+                <p className="font-display text-2xl text-[var(--highlight)] mb-2">
                   Educar é conduzir com amor
                 </p>
                 <p className="text-sm text-primary-foreground/70 max-w-xs mx-auto">
@@ -88,7 +88,7 @@ function HomePage() {
               </div>
             </div>
             <div className="absolute -bottom-6 -left-6 hidden md:flex items-center gap-3 rounded-2xl bg-background text-foreground p-4 shadow-[var(--shadow-elegant)] border border-border">
-              <div className="grid h-10 w-10 place-items-center rounded-full gradient-gold text-primary">
+              <div className="grid h-10 w-10 place-items-center rounded-full gradient-highlight text-primary">
                 <Users className="h-5 w-5" />
               </div>
               <div className="text-sm">
@@ -104,7 +104,7 @@ function HomePage() {
       <section className="container mx-auto px-4 md:px-6 py-20">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <span className="text-xs uppercase tracking-[0.25em] text-[var(--gold)] font-semibold">
+            <span className="text-xs uppercase tracking-[0.25em] text-[var(--highlight)] font-semibold">
               Sobre a escola
             </span>
             <h2 className="mt-3 font-display text-3xl md:text-4xl text-primary">
@@ -122,7 +122,7 @@ function HomePage() {
                 "Ambiente seguro, familiar e inspirador",
               ].map((i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[var(--gold)] shrink-0" />
+                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[var(--highlight)] shrink-0" />
                   <span className="text-foreground/80">{i}</span>
                 </li>
               ))}
@@ -145,7 +145,7 @@ function HomePage() {
               <Link
                 to={s.to}
                 key={s.to}
-                className="min-w-0 rounded-2xl bg-card border border-border p-3 sm:p-6 shadow-[var(--shadow-soft)] hover:border-[var(--gold)]"
+                className="min-w-0 rounded-2xl bg-card border border-border p-3 sm:p-6 shadow-[var(--shadow-soft)] hover:border-[var(--highlight)]"
               >
                 <div className="font-display text-lg sm:text-2xl text-primary">{s.title}</div>
                 <div className="mt-1 text-sm text-muted-foreground">{s.detail}</div>
@@ -159,7 +159,7 @@ function HomePage() {
       <section className="bg-secondary/40 py-20">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs uppercase tracking-[0.25em] text-[var(--gold)] font-semibold">
+            <span className="text-xs uppercase tracking-[0.25em] text-[var(--highlight)] font-semibold">
               Segmentos
             </span>
             <h2 className="mt-3 font-display text-3xl md:text-4xl text-primary">
@@ -174,7 +174,7 @@ function HomePage() {
                 hash={s.slug}
                 className="group rounded-2xl bg-card border border-border p-7 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-elegant)] hover:-translate-y-1 transition-all"
               >
-                <div className="text-xs uppercase tracking-wider text-[var(--gold)] font-semibold">
+                <div className="text-xs uppercase tracking-wider text-[var(--highlight)] font-semibold">
                   {s.age}
                 </div>
                 <h3 className="mt-2 font-display text-2xl text-primary">{s.title}</h3>
@@ -194,7 +194,7 @@ function HomePage() {
       <section className="container mx-auto px-4 md:px-6 py-20">
         <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
           <div>
-            <span className="text-xs uppercase tracking-[0.25em] text-[var(--gold)] font-semibold">
+            <span className="text-xs uppercase tracking-[0.25em] text-[var(--highlight)] font-semibold">
               Eventos
             </span>
             <h2 className="mt-3 font-display text-3xl md:text-4xl text-primary">
@@ -209,9 +209,9 @@ function HomePage() {
           {MAIN_EVENTS.slice(0, 8).map((e) => (
             <div
               key={e.title}
-              className="rounded-xl bg-card border border-border p-5 hover:border-[var(--gold)]/60 transition-colors"
+              className="rounded-xl bg-card border border-border p-5 hover:border-[var(--highlight)]/60 transition-colors"
             >
-              <div className="text-xs font-semibold text-[var(--gold)] uppercase tracking-wider">
+              <div className="text-xs font-semibold text-[var(--highlight)] uppercase tracking-wider">
                 {e.month}
               </div>
               <h3 className="mt-2 font-display text-lg text-primary">{e.title}</h3>
@@ -226,7 +226,7 @@ function HomePage() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
             <div>
-              <span className="text-xs uppercase tracking-[0.25em] text-[var(--gold)] font-semibold">
+              <span className="text-xs uppercase tracking-[0.25em] text-[var(--highlight)] font-semibold">
                 Dia a dia
               </span>
               <h2 className="mt-3 font-display text-3xl md:text-4xl text-primary">

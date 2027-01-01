@@ -59,12 +59,12 @@ function AdminLayout() {
     <div className="min-h-screen flex bg-secondary/30">
       <aside className="w-64 bg-primary text-primary-foreground hidden md:flex flex-col">
         <Link to="/" className="flex items-center gap-2.5 px-6 h-16 border-b border-white/10">
-          <div className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-[var(--gold)]">
+          <div className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-[var(--highlight)]">
             <GraduationCap className="h-4 w-4" />
           </div>
           <div>
             <div className="font-display text-base">Colégio PJR</div>
-            <div className="text-[10px] uppercase tracking-[0.2em] text-[var(--gold)]/80">
+            <div className="text-[10px] uppercase tracking-[0.2em] text-[var(--highlight)]/80">
               Admin
             </div>
           </div>
@@ -79,7 +79,7 @@ function AdminLayout() {
                 className={cn(
                   "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors",
                   active
-                    ? "bg-white/15 text-[var(--gold)]"
+                    ? "bg-white/15 text-[var(--highlight)]"
                     : "text-primary-foreground/75 hover:bg-white/10",
                 )}
               >

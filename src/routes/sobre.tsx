@@ -25,7 +25,7 @@ function SobrePage() {
     <SiteLayout>
       <section className="gradient-hero text-primary-foreground py-20">
         <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-          <span className="text-xs uppercase tracking-[0.25em] text-[var(--gold)] font-semibold">
+          <span className="text-xs uppercase tracking-[0.25em] text-[var(--highlight)] font-semibold">
             Sobre nós
           </span>
           <h1 className="mt-3 font-display text-4xl md:text-5xl">
@@ -78,7 +78,7 @@ function SobrePage() {
               key={b.title}
               className="rounded-2xl bg-card border border-border p-7 shadow-[var(--shadow-soft)]"
             >
-              <div className="grid h-12 w-12 place-items-center rounded-xl gradient-gold text-primary mb-4">
+              <div className="grid h-12 w-12 place-items-center rounded-xl gradient-highlight text-primary mb-4">
                 <b.icon className="h-5 w-5" />
               </div>
               <h3 className="font-display text-2xl text-primary">{b.title}</h3>

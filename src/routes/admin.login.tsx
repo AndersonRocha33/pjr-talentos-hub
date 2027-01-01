@@ -104,7 +104,7 @@ function LoginPage() {
     <div className="min-h-screen grid place-items-center px-4 gradient-hero">
       <div className="w-full max-w-md rounded-3xl bg-card text-card-foreground p-8 shadow-2xl border border-border">
         <Link to="/" className="flex items-center gap-2.5 mb-8">
-          <div className="grid h-10 w-10 place-items-center rounded-lg gradient-hero text-[var(--gold)]">
+          <div className="grid h-10 w-10 place-items-center rounded-lg gradient-hero text-[var(--highlight)]">
             <GraduationCap className="h-5 w-5" />
           </div>
           <div>

@@ -38,7 +38,7 @@ function GaleriaPage() {
     <SiteLayout>
       <section className="gradient-hero text-primary-foreground py-20">
         <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-          <span className="text-xs uppercase tracking-[0.25em] text-[var(--gold)] font-semibold">
+          <span className="text-xs uppercase tracking-[0.25em] text-[var(--highlight)] font-semibold">
             Galeria
           </span>
           <h1 className="mt-3 font-display text-4xl md:text-5xl">Momentos que ficam para sempre</h1>

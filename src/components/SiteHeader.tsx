@@ -24,7 +24,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 w-full border-b border-border/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
         <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="grid h-10 w-10 place-items-center rounded-lg gradient-hero text-[var(--gold)] shadow-[var(--shadow-soft)]">
+          <div className="grid h-10 w-10 place-items-center rounded-lg gradient-hero text-[var(--highlight)] shadow-[var(--shadow-soft)]">
             <GraduationCap className="h-5 w-5" />
           </div>
           <div className="leading-tight">

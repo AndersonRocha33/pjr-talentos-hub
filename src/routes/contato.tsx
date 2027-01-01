@@ -24,7 +24,7 @@ function ContatoPage() {
     <SiteLayout>
       <section className="gradient-hero text-primary-foreground py-20">
         <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-          <span className="text-xs uppercase tracking-[0.25em] text-[var(--gold)] font-semibold">
+          <span className="text-xs uppercase tracking-[0.25em] text-[var(--highlight)] font-semibold">
             Contato
           </span>
           <h1 className="mt-3 font-display text-4xl md:text-5xl">Fale com a gente</h1>
@@ -37,7 +37,7 @@ function ContatoPage() {
             href={whatsappLink("Olá! Gostaria de falar com a secretaria do Colégio PJR.")}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-4 rounded-2xl bg-card border border-border p-5 hover:border-[var(--gold)]/60 transition-colors"
+            className="flex items-center gap-4 rounded-2xl bg-card border border-border p-5 hover:border-[var(--highlight)]/60 transition-colors"
           >
             <div className="grid h-12 w-12 place-items-center rounded-xl bg-[var(--whatsapp)] text-white">
               <MessageCircle className="h-5 w-5" />
@@ -49,9 +49,9 @@ function ContatoPage() {
           </a>
           <a
             href="tel:+5585989566008"
-            className="flex items-center gap-4 rounded-2xl bg-card border border-border p-5 hover:border-[var(--gold)]/60 transition-colors"
+            className="flex items-center gap-4 rounded-2xl bg-card border border-border p-5 hover:border-[var(--highlight)]/60 transition-colors"
           >
-            <div className="grid h-12 w-12 place-items-center rounded-xl gradient-gold text-primary">
+            <div className="grid h-12 w-12 place-items-center rounded-xl gradient-highlight text-primary">
               <Phone className="h-5 w-5" />
             </div>
             <div>
@@ -63,7 +63,7 @@ function ContatoPage() {
             href="https://www.instagram.com/colegio_pjr"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-4 rounded-2xl bg-card border border-border p-5 hover:border-[var(--gold)]/60 transition-colors"
+            className="flex items-center gap-4 rounded-2xl bg-card border border-border p-5 hover:border-[var(--highlight)]/60 transition-colors"
           >
             <div className="grid h-12 w-12 place-items-center rounded-xl bg-primary text-primary-foreground">
               <Instagram className="h-5 w-5" />
@@ -79,7 +79,7 @@ function ContatoPage() {
             href="https://www.facebook.com/LapidamosTalentos/"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-4 rounded-2xl bg-card border border-border p-5 hover:border-[var(--gold)]/60 transition-colors"
+            className="flex items-center gap-4 rounded-2xl bg-card border border-border p-5 hover:border-[var(--highlight)]/60 transition-colors"
           >
             <div className="grid h-12 w-12 place-items-center rounded-xl bg-primary text-primary-foreground">
               <Facebook className="h-5 w-5" />
@@ -93,7 +93,7 @@ function ContatoPage() {
             href={whatsappLink(LOCATION_MESSAGE)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-4 rounded-2xl bg-card border border-border p-5 hover:border-[var(--gold)]/60"
+            className="flex items-center gap-4 rounded-2xl bg-card border border-border p-5 hover:border-[var(--highlight)]/60"
           >
             <div className="grid h-12 w-12 place-items-center rounded-xl bg-secondary text-primary">
               <MapPin className="h-5 w-5" />

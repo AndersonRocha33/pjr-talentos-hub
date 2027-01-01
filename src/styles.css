@@ -4,8 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Colégio PJR — Identidade institucional
-   Azul marinho profundo (tradição e fé) + dourado quente (conquista) + creme (acolhimento). */
+/* Colégio PJR — vermelho e branco */
 
 @theme inline {
   --font-display: "Fraunces", Georgia, serif;
@@ -32,9 +31,8 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-gold: var(--gold);
-  --color-gold-foreground: var(--gold-foreground);
-  --color-cream: var(--cream);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
   --color-whatsapp: var(--whatsapp);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -44,79 +42,88 @@
 
   --shadow-elegant: 0 10px 40px -12px color-mix(in oklab, var(--primary) 30%, transparent);
   --shadow-soft: 0 4px 24px -8px color-mix(in oklab, var(--primary) 18%, transparent);
-  --shadow-gold: 0 8px 28px -10px color-mix(in oklab, var(--gold) 45%, transparent);
+  --shadow-highlight: 0 8px 28px -10px color-mix(in oklab, var(--highlight) 45%, transparent);
 }
 
 :root {
   --radius: 0.75rem;
-
-  --background: oklch(0.985 0.01 85);          /* creme suave */
-  --foreground: oklch(0.22 0.05 260);
-
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.05 260);
-
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.05 260);
-
-  --primary: oklch(0.32 0.09 260);             /* azul marinho profundo */
-  --primary-foreground: oklch(0.985 0.01 85);
-
-  --secondary: oklch(0.94 0.02 85);            /* creme escuro */
-  --secondary-foreground: oklch(0.32 0.09 260);
-
-  --muted: oklch(0.95 0.015 85);
-  --muted-foreground: oklch(0.45 0.04 260);
-
-  --accent: oklch(0.92 0.03 85);
-  --accent-foreground: oklch(0.32 0.09 260);
-
-  --gold: oklch(0.78 0.13 75);                 /* dourado quente */
-  --gold-foreground: oklch(0.22 0.05 260);
-
-  --cream: oklch(0.97 0.018 85);
-  --whatsapp: oklch(0.66 0.17 150);
-
-  --destructive: oklch(0.58 0.22 27);
-  --destructive-foreground: oklch(0.985 0.01 85);
-
-  --border: oklch(0.88 0.02 85);
-  --input: oklch(0.88 0.02 85);
-  --ring: oklch(0.32 0.09 260);
+  --brand-red: #c4122e;
+  --brand-deep: #920d24;
+  --background: #ffffff;
+  --foreground: #241e20;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--brand-red);
+  --primary-foreground: #ffffff;
+  --secondary: #fff1f3;
+  --secondary-foreground: var(--brand-deep);
+  --muted: #f7f5f5;
+  --muted-foreground: #64595c;
+  --accent: #fce4e8;
+  --accent-foreground: var(--brand-deep);
+  --highlight: var(--primary);
+  --highlight-foreground: var(--primary-foreground);
+  --whatsapp: #087645;
+  --destructive: #b11226;
+  --destructive-foreground: #fff;
+  --border: #e9dfe1;
+  --input: #b5a7aa;
+  --ring: var(--brand-red);
 }
 
 .dark {
-  --background: oklch(0.18 0.04 260);
-  --foreground: oklch(0.97 0.018 85);
-  --card: oklch(0.24 0.05 260);
-  --card-foreground: oklch(0.97 0.018 85);
-  --popover: oklch(0.24 0.05 260);
-  --popover-foreground: oklch(0.97 0.018 85);
-  --primary: oklch(0.78 0.13 75);
-  --primary-foreground: oklch(0.18 0.04 260);
-  --secondary: oklch(0.28 0.05 260);
-  --secondary-foreground: oklch(0.97 0.018 85);
-  --muted: oklch(0.28 0.05 260);
-  --muted-foreground: oklch(0.72 0.03 85);
-  --accent: oklch(0.32 0.06 260);
-  --accent-foreground: oklch(0.97 0.018 85);
-  --gold: oklch(0.78 0.13 75);
-  --gold-foreground: oklch(0.18 0.04 260);
-  --cream: oklch(0.24 0.05 260);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.78 0.13 75);
+  --background: #1c1517;
+  --foreground: #ffffff;
+  --card: #2b2023;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #ff99a9;
+  --primary-foreground: #271016;
+  --secondary: #41252b;
+  --secondary-foreground: #ffffff;
+  --muted: #36292c;
+  --muted-foreground: #dbcacf;
+  --accent: #592832;
+  --accent-foreground: #ffffff;
+  --highlight: var(--primary);
+  --highlight-foreground: var(--primary-foreground);
+  --border: #523c41;
+  --input: #976f78;
+  --ring: #ff99a9;
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
+  .gradient-hero,
+  footer.bg-primary,
+  aside.bg-primary {
+    --highlight: #fff;
+    --highlight-foreground: var(--brand-deep);
+    --primary-foreground: #fff;
+  }
+  .gradient-hero .bg-card,
+  .gradient-hero .bg-background {
+    --highlight: var(--primary);
+    --highlight-foreground: #fff;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     letter-spacing: -0.01em;
   }
@@ -125,16 +132,10 @@
 @layer utilities {
   .gradient-hero {
     background:
-      radial-gradient(ellipse at top right, color-mix(in oklab, var(--gold) 35%, transparent), transparent 55%),
-      linear-gradient(135deg, var(--primary), color-mix(in oklab, var(--primary) 80%, black));
+      radial-gradient(ellipse at top right, rgb(255 85 94 / 22%), transparent 56%),
+      linear-gradient(130deg, var(--brand-red), var(--brand-deep));
   }
-  .gradient-gold {
-    background: linear-gradient(135deg, var(--gold), color-mix(in oklab, var(--gold) 75%, var(--primary)));
-  }
-  .text-gradient-gold {
-    background: linear-gradient(120deg, var(--gold), oklch(0.88 0.1 75));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .gradient-highlight {
+    background: linear-gradient(135deg, var(--secondary), var(--accent));
   }
 }

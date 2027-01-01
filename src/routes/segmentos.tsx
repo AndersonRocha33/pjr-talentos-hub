@@ -26,7 +26,7 @@ function SegmentosPage() {
     <SiteLayout>
       <section className="gradient-hero text-primary-foreground py-20">
         <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-          <span className="text-xs uppercase tracking-[0.25em] text-[var(--gold)] font-semibold">
+          <span className="text-xs uppercase tracking-[0.25em] text-[var(--highlight)] font-semibold">
             Segmentos
           </span>
           <h1 className="mt-3 font-display text-4xl md:text-5xl">
@@ -48,7 +48,7 @@ function SegmentosPage() {
             className={`grid lg:grid-cols-2 gap-10 items-center ${idx % 2 ? "lg:[&>div:first-child]:order-2" : ""}`}
           >
             <div>
-              <span className="text-xs uppercase tracking-[0.25em] text-[var(--gold)] font-semibold">
+              <span className="text-xs uppercase tracking-[0.25em] text-[var(--highlight)] font-semibold">
                 {s.age}
               </span>
               <h2 className="mt-3 font-display text-3xl md:text-4xl text-primary">{s.title}</h2>
@@ -56,7 +56,7 @@ function SegmentosPage() {
               <ul className="mt-6 space-y-3">
                 {s.highlights.map((h) => (
                   <li key={h} className="flex items-start gap-3 text-sm">
-                    <span className="grid h-5 w-5 place-items-center rounded-full gradient-gold text-primary shrink-0 mt-0.5">
+                    <span className="grid h-5 w-5 place-items-center rounded-full gradient-highlight text-primary shrink-0 mt-0.5">
                       <Check className="h-3 w-3" />
                     </span>
                     <span className="text-foreground/80">{h}</span>
@@ -83,7 +83,7 @@ function SegmentosPage() {
               <div className="absolute inset-0 opacity-[0.08] bg-[radial-gradient(circle_at_2px_2px,white_1.5px,transparent_0)] [background-size:28px_28px]" />
               <div className="relative h-full grid place-items-center text-center px-8">
                 <div>
-                  <div className="font-display text-5xl text-[var(--gold)]">
+                  <div className="font-display text-5xl text-[var(--highlight)]">
                     {s.title.split(" ")[0]}
                   </div>
                   <div className="mt-2 text-primary-foreground/70 text-sm">{s.age}</div>

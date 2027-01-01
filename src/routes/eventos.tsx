@@ -47,7 +47,7 @@ function EventosPage() {
     <SiteLayout>
       <section className="gradient-hero text-primary-foreground py-20">
         <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-          <span className="text-xs uppercase tracking-[0.25em] text-[var(--gold)] font-semibold">
+          <span className="text-xs uppercase tracking-[0.25em] text-[var(--highlight)] font-semibold">
             Eventos
           </span>
           <h1 className="mt-3 font-display text-4xl md:text-5xl">
@@ -72,7 +72,7 @@ function EventosPage() {
                 />
               )}
               {e.event_date && (
-                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--gold)]">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--highlight)]">
                   <Star className="h-3.5 w-3.5" /> {e.event_date.split("-").reverse().join("/")}
                 </div>
               )}
@@ -87,9 +87,9 @@ function EventosPage() {
           {MAIN_EVENTS.map((e) => (
             <div
               key={e.title}
-              className="rounded-2xl bg-card border border-border p-6 hover:border-[var(--gold)]/60 hover:shadow-[var(--shadow-soft)] transition-all"
+              className="rounded-2xl bg-card border border-border p-6 hover:border-[var(--highlight)]/60 hover:shadow-[var(--shadow-soft)] transition-all"
             >
-              <div className="flex items-center gap-2 text-xs font-semibold text-[var(--gold)] uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[var(--highlight)] uppercase tracking-wider">
                 <Star className="h-3.5 w-3.5" /> {e.month}
               </div>
               <h3 className="mt-2 font-display text-xl text-primary">{e.title}</h3>

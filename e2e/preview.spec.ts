@@ -9,6 +9,13 @@ for (const width of [375, 1366]) {
     );
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(page.locator("footer")).toHaveCSS("background-color", "rgb(196, 18, 46)");
+    await expect(page.locator("main h1")).toHaveCSS("color", "rgb(255, 255, 255)");
+    await expect(page.locator("main .gradient-hero").first()).toHaveCSS(
+      "background-image",
+      /rgb\(196, 18, 46\)/,
+    );
     await expect(page.locator("main")).not.toContainText("100%");
     await page.locator('main a[href="/segmentos#medio"]').click();
     await expect(page).toHaveURL(/segmentos#medio$/);
