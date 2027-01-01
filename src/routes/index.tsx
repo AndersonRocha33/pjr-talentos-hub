@@ -97,7 +97,11 @@ function HomePage() {
           </div>
         </div>
       </section>
-      <nav aria-label="Destaques do colégio" className="border-b border-border bg-white">
+      <nav
+        id="destaques-pjr"
+        aria-label="Destaques do colégio"
+        className="border-b border-border bg-white"
+      >
         <div className="mx-auto grid max-w-4xl grid-cols-3 gap-y-5 px-3 py-7 sm:grid-cols-6">
           {(
             [

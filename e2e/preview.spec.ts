@@ -28,6 +28,12 @@ for (const width of [375, 1366]) {
       /rgb\(196, 18, 46\)/,
     );
     await expect(page.locator("main")).not.toContainText("100%");
+    if (width === 375) {
+      const floating = page.locator('a[aria-label="Falar no WhatsApp"]');
+      await expect(floating).toBeHidden();
+      await page.locator("footer").scrollIntoViewIfNeeded();
+      await expect(floating).toBeVisible();
+    }
     await page.locator('main a[href="/segmentos#medio"]').click();
     await expect(page).toHaveURL(/segmentos#medio$/);
     await expect(page.locator("#medio h2")).toHaveText("Ensino Médio");
