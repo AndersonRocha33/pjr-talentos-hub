@@ -12,6 +12,7 @@ export function PrivateDocuments() {
   const [files, setFiles] = useState<string[]>();
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState("");
   useEffect(() => {
     let active = true;
     setFailed(false);
@@ -22,12 +23,14 @@ export function PrivateDocuments() {
         limit: size + 1,
         offset,
         sortBy: { column: "created_at", order: "desc" },
-        search: ".pdf",
       })
       .then(({ data, error }) => {
         if (!active) return;
         setFailed(!!error);
-        setFiles(data?.map((file) => file.name) ?? []);
+        setFiles(
+          data?.filter((file) => file.id && /\.pdf$/i.test(file.name)).map((file) => file.name) ??
+            [],
+        );
       });
     return () => {
       active = false;
@@ -63,15 +66,16 @@ export function PrivateDocuments() {
           const form = e.currentTarget;
           const file = new FormData(form).get("pdf");
           if (!(file instanceof File) || busy) return;
+          setNotice("");
           setBusy(true);
           try {
             await uploadPrivatePdf(file);
             form.reset();
             setOffset(0);
             refresh((v) => v + 1);
-            toast.success("Documento enviado");
+            setNotice("Documento enviado");
           } catch {
-            toast.error("Falha no envio. Confira o PDF, o tamanho e sua sessão.");
+            setNotice("Falha no envio. Confira o PDF, o tamanho e sua sessão.");
           } finally {
             setBusy(false);
           }
@@ -88,6 +92,11 @@ export function PrivateDocuments() {
         />
         <Button disabled={busy}>Enviar PDF</Button>
       </form>
+      {notice && (
+        <p role="status" className="mb-3 text-sm">
+          {notice}
+        </p>
+      )}
       {failed ? (
         <Button variant="outline" onClick={() => refresh((v) => v + 1)}>
           Tentar carregar novamente

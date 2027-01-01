@@ -21,7 +21,7 @@ export async function validatePanel(email, password, visitor) {
     await page.locator("#password").fill(password);
     await page.getByRole("button", { name: "Entrar" }).click();
     await page.waitForURL(baseURL + "/admin");
-    stage = "documento privado";
+    stage = "formulário de documento privado";
     const pdf = page.getByLabel("Arquivo PDF");
     await pdf.setInputFiles({
       name: "invalido.pdf",
@@ -29,16 +29,21 @@ export async function validatePanel(email, password, visitor) {
       buffer: Buffer.from("invalido"),
     });
     await page.getByRole("button", { name: "Enviar PDF" }).click();
+    stage = "recusa de PDF inválido";
     await page
       .getByText(/Falha no envio/)
       .first()
       .waitFor();
+    stage = "seleção do PDF";
     await pdf.setInputFiles({
       name: "Manual.pdf",
       mimeType: "application/pdf",
       buffer: Buffer.from("%PDF-1.4\n%%EOF"),
     });
     await page.getByRole("button", { name: "Enviar PDF" }).click();
+    stage = "envio do PDF";
+    await page.getByText("Documento enviado", { exact: true }).waitFor();
+    stage = "listagem do PDF";
     const row = page.getByRole("listitem").filter({ hasText: "Manual.pdf" });
     await row.waitFor();
     stage = "download privado";
