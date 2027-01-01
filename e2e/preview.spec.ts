@@ -28,6 +28,8 @@ for (const width of [375, 1366]) {
       /rgb\(196, 18, 46\)/,
     );
     await expect(page.locator("main")).not.toContainText("100%");
+    await expect(page.locator('main a[href="/segmentos#infantil"]')).toContainText("2 a 5 anos");
+    await expect(page.locator("main")).not.toContainText(/6 a 14 anos|15 a 17 anos/i);
     if (width === 375) {
       const floating = page.locator('a[aria-label="Falar no WhatsApp"]');
       await expect(floating).toBeHidden();
@@ -37,6 +39,9 @@ for (const width of [375, 1366]) {
     await page.locator('main a[href="/segmentos#medio"]').click();
     await expect(page).toHaveURL(/segmentos#medio$/);
     await expect(page.locator("#medio h2")).toHaveText("Ensino Médio");
+    await expect(page.locator("#infantil")).toContainText("2 a 5 anos");
+    await expect(page.locator("#fundamental")).not.toContainText(/\d+ anos/i);
+    await expect(page.locator("#medio")).not.toContainText(/\d+ anos/i);
     await page.getByRole("link", { name: "Privacidade", exact: true }).click();
     await expect(page).toHaveURL(/contato#privacidade$/);
     await expect(page.locator("#privacidade")).toContainText("Privacidade no atendimento");

@@ -206,10 +206,10 @@ function HomePage() {
                 hash={s.slug}
                 className="group rounded-2xl bg-card border border-border p-7 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-elegant)] hover:-translate-y-1 transition-all"
               >
-                <div className="text-xs uppercase tracking-wider text-[var(--highlight)] font-semibold">
+                <div className="md:min-h-4 text-xs uppercase tracking-wider text-[var(--highlight)] font-semibold">
                   {s.age}
                 </div>
-                <h3 className="mt-2 font-display text-2xl text-primary">{s.title}</h3>
+                <h3 className="md:mt-2 font-display text-2xl text-primary">{s.title}</h3>
                 <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
                   {s.description}
                 </p>

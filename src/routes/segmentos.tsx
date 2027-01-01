@@ -48,10 +48,12 @@ function SegmentosPage() {
             className={`grid lg:grid-cols-2 gap-10 items-center ${idx % 2 ? "lg:[&>div:first-child]:order-2" : ""}`}
           >
             <div>
-              <span className="text-xs uppercase tracking-[0.25em] text-[var(--highlight)] font-semibold">
-                {s.age}
-              </span>
-              <h2 className="mt-3 font-display text-3xl md:text-4xl text-primary">{s.title}</h2>
+              {s.age && (
+                <span className="block mb-3 text-xs uppercase tracking-[0.25em] text-[var(--highlight)] font-semibold">
+                  {s.age}
+                </span>
+              )}
+              <h2 className="font-display text-3xl md:text-4xl text-primary">{s.title}</h2>
               <p className="mt-5 text-foreground/80 leading-relaxed">{s.description}</p>
               <ul className="mt-6 space-y-3">
                 {s.highlights.map((h) => (
@@ -83,10 +85,10 @@ function SegmentosPage() {
               <div className="absolute inset-0 opacity-[0.08] bg-[radial-gradient(circle_at_2px_2px,white_1.5px,transparent_0)] [background-size:28px_28px]" />
               <div className="relative h-full grid place-items-center text-center px-8">
                 <div>
-                  <div className="font-display text-5xl text-[var(--highlight)]">
-                    {s.title.split(" ")[0]}
+                  <div className="font-display text-2xl sm:text-4xl text-[var(--highlight)]">
+                    {s.title}
                   </div>
-                  <div className="mt-2 text-primary-foreground/70 text-sm">{s.age}</div>
+                  {s.age && <div className="mt-2 text-primary-foreground/70 text-sm">{s.age}</div>}
                 </div>
               </div>
             </div>

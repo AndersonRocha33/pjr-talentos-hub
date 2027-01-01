@@ -10,7 +10,7 @@ export const SEGMENTS = [
   {
     slug: "fundamental",
     title: "Ensino Fundamental",
-    age: "6 a 14 anos",
+    age: null,
     description:
       "Base sólida em leitura, escrita, raciocínio lógico e formação humana. Acompanhamento pedagógico individualizado, projetos interdisciplinares e protagonismo estudantil em todas as fases.",
     highlights: ["Anos Iniciais e Finais", "Acompanhamento individual", "Projetos e olimpíadas"],
@@ -18,7 +18,7 @@ export const SEGMENTS = [
   {
     slug: "medio",
     title: "Ensino Médio",
-    age: "15 a 17 anos",
+    age: null,
     description:
       "Preparação completa para o ENEM e vestibulares, com aprofundamento, simulados, orientação vocacional e formação cidadã que prepara para a vida e o mundo do trabalho.",
     highlights: ["Foco ENEM e vestibulares", "Simulados e plantões", "Orientação vocacional"],
