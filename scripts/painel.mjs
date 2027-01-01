@@ -216,40 +216,6 @@ export async function validatePanel(email, password, visitor) {
     await dialog.getByText("Excluir").click();
     await page.getByText("Nenhum interessado cadastrado.").waitFor();
     console.log("Cadastro, filtros, retorno, matrícula e exclusão validados.");
-    stage = "solicitação de matrícula pelo site";
-    await guest.goto("/matriculas");
-    const inquiry = guest.getByRole("form", { name: "Consultar vagas" });
-    async function requestCallback(question) {
-      await inquiry.getByLabel("Etapa de ensino").selectOption({ label: "Ensino Médio" });
-      await inquiry.getByLabel("Nome do responsável").fill("Responsável fictício");
-      await inquiry.getByLabel("Telefone com DDD").fill("+55 (11) 00000-0001");
-      await inquiry.getByLabel("Sua dúvida").fill(question);
-      await inquiry.getByRole("checkbox").check();
-      await inquiry.getByRole("button", { name: "Enviar solicitação" }).click();
-      await guest.getByText("Solicitação recebida", { exact: true }).waitFor();
-    }
-    await requestCallback("Quais os horários disponíveis?");
-    stage = "recebimento no painel";
-    await page.getByRole("button", { name: "Atualizar", exact: true }).click();
-    const incoming = page.locator("article").filter({ hasText: "Responsável fictício" });
-    await expect(incoming).toContainText("Novo");
-    await expect(incoming).toContainText("Ensino Médio");
-    await expect(incoming).toContainText("Quais os horários disponíveis?");
-    await expect(incoming.getByRole("link")).toHaveAttribute("href", "https://wa.me/5511000000001");
-    stage = "duplicidade pelo site";
-    await incoming.getByText("Editar").click();
-    await dialog.getByLabel("Situação").selectOption("contato");
-    await dialog.getByLabel("Anotações do atendimento").fill("Anotação interna");
-    await submitLead();
-    await expect(incoming).toContainText("Em atendimento");
-    await guest.getByText("Fazer outra consulta").click();
-    await requestCallback("Segunda tentativa");
-    await page.reload();
-    await expect(incoming).toHaveCount(1);
-    await expect(incoming).toContainText("Anotação interna");
-    await expect(incoming).toContainText("Em atendimento");
-    await expect(guest.getByText("Anotação interna")).toHaveCount(0);
-    console.log("Solicitação do site, visualização administrativa e duplicidade validadas.");
   } catch {
     throw Error("Falha na homologação do painel em " + stage);
   } finally {

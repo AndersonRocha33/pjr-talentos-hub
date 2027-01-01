@@ -48,9 +48,14 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
-              <Link to="/matriculas" className="hover:text-[var(--gold)]">
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[var(--gold)]"
+              >
                 Matrículas
-              </Link>
+              </a>
             </li>
           </ul>
         </div>

@@ -41,9 +41,7 @@ O colégio deve documentar finalidade, base legal, destinatários, prazo e respo
 
 ## Interessados em matrículas
 
-O painel usa a migração 20270103000000. A secretaria pode cadastrar contatos. Em Matrículas, o pedido de retorno autorizado é gravado pelo servidor como Novo. A opção de WhatsApp continua independente. Um novo envio para o mesmo telefone e etapa com atendimento ativo não substitui o registro nem acrescenta a nova mensagem. A resposta é igual nos dois casos.
-
-O servidor precisa de permissão de inserção com service_role, sem conceder acesso público à tabela. O limite local é de 60 tentativas por minuto por instância e 6 por IP quando disponível. Antes da publicação configure também limites compartilhados na borda e verifique a origem encaminhada pelo proxy. Não registre corpos de pedidos. Guarde somente dados do responsável e informações necessárias ao retorno. Evite documentos ou informações de crianças nas anotações. A secretaria define os prazos de retenção e acompanha os retornos no painel. Encerrar preserva o registro. Excluir remove o contato e mantém o identificador e a operação na auditoria.
+O painel usa a migração 20270103000000. O atendimento começa com cadastro manual pela secretaria. A consulta pública continua no WhatsApp. Guarde somente dados do responsável e informações necessárias ao retorno. Não inclua documentos ou informações de crianças nas anotações. A secretaria define os prazos de retenção e acompanha os retornos no painel. Encerrar preserva o registro. Excluir remove o contato e mantém o identificador e a operação na auditoria.
 
 Para reverter sem perder contatos, retire a versão do painel que usa a tabela e, em uma migração de reversão aprovada, execute o bloco abaixo. A transferência mantém os registros no esquema privado, fora da API pública. Não remova a tabela nem a auditoria. Para reativar, devolva a tabela ao esquema public e reaplique os grants específicos da migração após revisar RLS e testar em banco descartável.
 

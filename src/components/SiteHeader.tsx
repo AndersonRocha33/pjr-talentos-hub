@@ -12,7 +12,7 @@ const links = [
   { to: "/eventos", label: "Eventos" },
   { to: "/blog", label: "Dia a Dia" },
   { to: "/galeria", label: "Galeria" },
-  { to: "/matriculas", label: "Matrículas" },
+  { to: "whatsapp", label: "Matrículas" },
   { to: "/contato", label: "Contato" },
 ] as const;
 
@@ -37,6 +37,18 @@ export function SiteHeader() {
 
         <nav className="hidden lg:flex items-center gap-1">
           {links.map((l) => {
+            if (l.to === "whatsapp")
+              return (
+                <a
+                  key={l.to}
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-2 text-sm font-medium rounded-md transition-colors text-foreground/70 hover:text-primary hover:bg-secondary/60"
+                >
+                  {l.label}
+                </a>
+              );
             const active = path === l.to;
             return (
               <Link
@@ -75,21 +87,34 @@ export function SiteHeader() {
       {open && (
         <div className="lg:hidden border-t border-border bg-background">
           <div className="container mx-auto px-4 py-3 flex flex-col gap-1">
-            {links.map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                onClick={() => setOpen(false)}
-                className={cn(
-                  "px-3 py-2.5 rounded-md text-sm font-medium",
-                  path === l.to
-                    ? "bg-secondary text-primary"
-                    : "text-foreground/80 hover:bg-secondary/60",
-                )}
-              >
-                {l.label}
-              </Link>
-            ))}
+            {links.map((l) =>
+              l.to === "whatsapp" ? (
+                <a
+                  key={l.to}
+                  href={whatsappLink()}
+                  onClick={() => setOpen(false)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-2.5 rounded-md text-sm font-medium text-foreground/80 hover:bg-secondary/60"
+                >
+                  {l.label}
+                </a>
+              ) : (
+                <Link
+                  key={l.to}
+                  to={l.to}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    "px-3 py-2.5 rounded-md text-sm font-medium",
+                    path === l.to
+                      ? "bg-secondary text-primary"
+                      : "text-foreground/80 hover:bg-secondary/60",
+                  )}
+                >
+                  {l.label}
+                </Link>
+              ),
+            )}
             <a href={whatsappLink()} target="_blank" rel="noreferrer" className="mt-2">
               <Button variant="hero" className="w-full">
                 Matricule-se

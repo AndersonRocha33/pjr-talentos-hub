@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { whatsappLink } from "@/lib/whatsapp";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { Heart, Target, Eye, BookOpen } from "lucide-react";
@@ -113,11 +114,11 @@ function SobrePage() {
           </p>
         </div>
         <div className="mt-10">
-          <Link to="/matriculas">
-            <Button variant="hero" size="lg">
+          <Button variant="hero" size="lg" asChild>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
               Quero matricular meu filho
-            </Button>
-          </Link>
+            </a>
+          </Button>
         </div>
       </section>
     </SiteLayout>

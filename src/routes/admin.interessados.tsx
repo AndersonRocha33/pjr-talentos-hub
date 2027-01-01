@@ -58,21 +58,9 @@ function Leads() {
     return () => clearInterval(timer);
   }, []);
   useEffect(() => {
-    if (editing) return;
-    const refresh = () => {
-      if (!document.hidden) reload((v) => v + 1);
-    };
-    const timer = setInterval(refresh, 60000);
-    document.addEventListener("visibilitychange", refresh);
-    return () => {
-      clearInterval(timer);
-      document.removeEventListener("visibilitychange", refresh);
-    };
-  }, [editing]);
-  useEffect(() => {
     let active = true;
     async function load() {
-      if (!version) setLoading(true);
+      setLoading(true);
       setFailure(false);
       const rows: Lead[] = [];
       while (active) {
@@ -131,7 +119,7 @@ function Leads() {
         <div>
           <h1 className="font-display text-3xl text-primary">Interessados em matrículas</h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Pedidos do site e contatos da secretaria. A lista é atualizada a cada minuto.
+            Registre as consultas recebidas pela secretaria e acompanhe os retornos.
           </p>
         </div>
         <Button variant="hero" disabled={failure || loading} onClick={() => edit("new")}>

@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { whatsappLink } from "@/lib/whatsapp";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { SEGMENTS } from "@/lib/site-data";
@@ -61,9 +62,19 @@ function SegmentosPage() {
                 ))}
               </ul>
               <div className="mt-8">
-                <Link to="/matriculas">
-                  <Button variant="hero">Matricular neste segmento</Button>
-                </Link>
+                <Button variant="hero" asChild>
+                  <a
+                    href={whatsappLink(
+                      "Olá! Gostaria de informações sobre matrícula no Colégio PJR para " +
+                        s.title +
+                        ".",
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Matricular neste segmento
+                  </a>
+                </Button>
               </div>
             </div>
             <div className="aspect-[5/4] rounded-3xl gradient-hero relative overflow-hidden shadow-[var(--shadow-elegant)]">

@@ -3,7 +3,6 @@ import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { whatsappLink } from "@/lib/whatsapp";
 import { CheckCircle2 } from "lucide-react";
-import { InquiryForm } from "@/components/InquiryForm";
 
 export const Route = createFileRoute("/matriculas")({
   head: () => ({
@@ -35,17 +34,16 @@ function MatriculasPage() {
           </p>
           <div className="mt-10">
             <Button variant="hero" size="xl" asChild>
-              <a href="#consulta">Consultar vagas</a>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+                Falar no WhatsApp
+              </a>
             </Button>
           </div>
         </div>
       </section>
 
       <section className="container mx-auto px-4 md:px-6 py-20 max-w-3xl">
-        <InquiryForm enrollment />
-        <h2 className="mt-14 font-display text-3xl text-primary text-center">
-          Por que escolher o PJR?
-        </h2>
+        <h2 className="font-display text-3xl text-primary text-center">Por que escolher o PJR?</h2>
         <ul className="mt-10 grid sm:grid-cols-2 gap-5">
           {[
             "Tradição e experiência em educação básica",
