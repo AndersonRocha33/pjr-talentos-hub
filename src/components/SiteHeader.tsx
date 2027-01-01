@@ -1,6 +1,7 @@
+import logo from "@/assets/colegio-pjr.jpg";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, X, GraduationCap } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { whatsappLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
@@ -21,18 +22,16 @@ export function SiteHeader() {
   const path = useRouterState({ select: (s) => s.location.pathname });
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="grid h-10 w-10 place-items-center rounded-lg gradient-hero text-[var(--highlight)] shadow-[var(--shadow-soft)]">
-            <GraduationCap className="h-5 w-5" />
-          </div>
-          <div className="leading-tight">
-            <div className="font-display text-lg font-semibold text-foreground">Colégio PJR</div>
-            <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-              Lapidamos Talentos
-            </div>
-          </div>
+    <header className="sticky top-0 z-40 w-full border-b border-border/60 bg-white">
+      <div className="container mx-auto flex h-[72px] items-center justify-between px-4 md:px-6">
+        <Link to="/" className="shrink-0" aria-label="Colégio PJR — Início">
+          <img
+            src={logo}
+            width="150"
+            height="150"
+            className="h-14 w-36 object-cover"
+            alt="Colégio PJR"
+          />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1">
@@ -44,7 +43,7 @@ export function SiteHeader() {
                   href={whatsappLink()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-2 text-sm font-medium rounded-md transition-colors text-foreground/70 hover:text-primary hover:bg-secondary/60"
+                  className="px-2 xl:px-3 py-2 text-sm font-medium rounded-md transition-colors text-foreground/70 hover:text-primary hover:bg-secondary/60"
                 >
                   {l.label}
                 </a>
@@ -55,7 +54,7 @@ export function SiteHeader() {
                 key={l.to}
                 to={l.to}
                 className={cn(
-                  "px-3 py-2 text-sm font-medium rounded-md transition-colors",
+                  "px-2 xl:px-3 py-2 text-sm font-medium rounded-md transition-colors",
                   active
                     ? "text-primary bg-secondary"
                     : "text-foreground/70 hover:text-primary hover:bg-secondary/60",

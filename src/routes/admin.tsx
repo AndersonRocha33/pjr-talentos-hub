@@ -1,10 +1,11 @@
+import crest from "@/assets/brasao-pjr.jpg";
 import { Navigate } from "@tanstack/react-router";
 import { AdminPassword } from "@/components/AdminPassword";
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { GraduationCap, Home, FileText, Calendar, LogOut, ShieldAlert, Users } from "lucide-react";
+import { Home, FileText, Calendar, LogOut, ShieldAlert, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/admin")({
@@ -59,9 +60,7 @@ function AdminLayout() {
     <div className="min-h-screen flex bg-secondary/30">
       <aside className="w-64 bg-primary text-primary-foreground hidden md:flex flex-col">
         <Link to="/" className="flex items-center gap-2.5 px-6 h-16 border-b border-white/10">
-          <div className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-[var(--highlight)]">
-            <GraduationCap className="h-4 w-4" />
-          </div>
+          <img src={crest} alt="" width="48" height="48" className="h-12 w-12 rounded-full" />
           <div>
             <div className="font-display text-base">Colégio PJR</div>
             <div className="text-[10px] uppercase tracking-[0.2em] text-[var(--highlight)]/80">

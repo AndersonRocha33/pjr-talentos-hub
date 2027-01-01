@@ -1,5 +1,6 @@
+import crest from "@/assets/brasao-pjr.jpg";
 import { Link } from "@tanstack/react-router";
-import { Instagram, Facebook, MessageCircle, MapPin, GraduationCap } from "lucide-react";
+import { Instagram, Facebook, MessageCircle, MapPin } from "lucide-react";
 import { LOCATION_MESSAGE, whatsappLink } from "@/lib/whatsapp";
 
 export function SiteFooter() {
@@ -8,9 +9,7 @@ export function SiteFooter() {
       <div className="container mx-auto px-4 md:px-6 py-14 grid gap-10 md:grid-cols-4">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2.5 mb-4">
-            <div className="grid h-10 w-10 place-items-center rounded-lg bg-white/10 text-[var(--highlight)]">
-              <GraduationCap className="h-5 w-5" />
-            </div>
+            <img src={crest} alt="" width="48" height="48" className="h-12 w-12 rounded-full" />
             <div>
               <div className="font-display text-xl">Colégio PJR</div>
               <div className="text-xs uppercase tracking-[0.2em] text-[var(--highlight)]/90">

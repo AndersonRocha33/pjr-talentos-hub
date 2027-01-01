@@ -1,6 +1,16 @@
+import crest from "@/assets/brasao-pjr.jpg";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowRight, Heart, Sparkles, BookOpen, Users, Award } from "lucide-react";
+import {
+  ArrowRight,
+  Star,
+  Instagram,
+  Images,
+  CalendarDays,
+  Newspaper,
+  BookOpen,
+  MessageCircle,
+} from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -35,71 +45,89 @@ function HomePage() {
 
   return (
     <SiteLayout>
-      {/* HERO */}
-      <section className="relative overflow-hidden gradient-hero text-primary-foreground">
-        <div className="absolute inset-0 opacity-[0.07] bg-[radial-gradient(circle_at_2px_2px,white_1.5px,transparent_0)] [background-size:28px_28px]" />
-        <div className="container relative mx-auto px-4 md:px-6 py-20 md:py-28 grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-[var(--highlight)] border border-white/15">
-              <Sparkles className="h-3.5 w-3.5" /> Matrículas abertas
-            </span>
-            <h1 className="mt-6 font-display text-4xl md:text-6xl font-semibold leading-[1.05]">
-              Colégio PJR <br />
-              <span className="text-white">Lapidamos Talentos</span>
+      <section className="gradient-hero pjr-poster relative overflow-hidden text-white">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-6 py-12 md:grid-cols-[1.2fr_1fr] md:px-10 md:py-20 xl:py-24">
+          <div className="relative z-10">
+            <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em]">
+              <span aria-hidden="true" className="h-0.5 w-8 bg-white" />
+              Colégio Padre João da Rocha
+            </div>
+            <h1 className="mt-6 font-display text-[clamp(2.25rem,5.3vw,4.65rem)] font-black uppercase leading-[1.02] tracking-[-0.045em]">
+              Educar é<br />
+              conduzir
+              <br />
+              com amor<span className="text-white/75">.</span>
             </h1>
-            <p className="mt-5 text-base md:text-lg text-primary-foreground/80 max-w-xl leading-relaxed">
-              Da Educação Infantil ao Ensino Médio, unimos valores cristãos e excelência pedagógica.{" "}
-              <em className="text-[var(--highlight)] not-italic">Educar é conduzir com amor.</em>
+            <p className="mt-6 max-w-md text-base leading-relaxed md:text-lg">
+              Da Educação Infantil ao Ensino Médio, unimos conhecimento, valores cristãos e
+              acolhimento.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={whatsappLink()} target="_blank" rel="noreferrer">
-                <Button variant="hero" size="xl">
-                  Quero matricular meu filho <ArrowRight className="h-4 w-4" />
-                </Button>
-              </a>
-              <Link to="/sobre">
-                <Button variant="outlineLight" size="xl">
-                  Conheça a escola
-                </Button>
+            <div className="mt-8 flex flex-wrap items-center gap-5">
+              <Button variant="hero" size="lg" className="rounded-full px-6 font-bold" asChild>
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+                  Matrículas abertas <ArrowRight />
+                </a>
+              </Button>
+              <Link to="/sobre" className="text-sm font-semibold underline underline-offset-4">
+                Conheça a escola
               </Link>
             </div>
-            <div className="mt-10 flex items-center gap-6 text-sm text-primary-foreground/70">
-              <div className="flex items-center gap-2">
-                <Award className="h-4 w-4 text-[var(--highlight)]" /> Tradição e excelência
-              </div>
-              <div className="hidden md:flex items-center gap-2">
-                <Heart className="h-4 w-4 text-[var(--highlight)]" /> Acolhimento familiar
-              </div>
-            </div>
           </div>
-
-          <div className="relative">
-            <div className="aspect-[4/5] rounded-3xl bg-gradient-to-br from-white/10 to-white/0 border border-white/15 shadow-[var(--shadow-elegant)] backdrop-blur-sm grid place-items-center overflow-hidden">
-              <div className="text-center px-8">
-                <div className="mx-auto h-24 w-24 rounded-full grid place-items-center bg-[var(--highlight)]/15 border border-[var(--highlight)]/30 mb-6">
-                  <BookOpen className="h-10 w-10 text-[var(--highlight)]" />
-                </div>
-                <p className="font-display text-2xl text-[var(--highlight)] mb-2">
-                  Educar é conduzir com amor
-                </p>
-                <p className="text-sm text-primary-foreground/70 max-w-xs mx-auto">
-                  Formação integral: mente, coração e caráter.
-                </p>
+          <div
+            className="pjr-seal relative mx-auto hidden aspect-square w-[min(34vw,420px)] place-items-center rounded-full bg-white md:grid"
+            aria-hidden="true"
+          >
+            <div className="flex flex-col items-center gap-3">
+              <img
+                src={crest}
+                width="150"
+                height="150"
+                alt=""
+                className="w-[clamp(120px,14vw,184px)]"
+              />
+              <div className="font-display text-[clamp(1rem,1.7vw,1.5rem)] font-black uppercase tracking-tight text-[#142644]">
+                Lapidamos talentos
               </div>
-            </div>
-            <div className="absolute -bottom-6 -left-6 hidden md:flex items-center gap-3 rounded-2xl bg-background text-foreground p-4 shadow-[var(--shadow-elegant)] border border-border">
-              <div className="grid h-10 w-10 place-items-center rounded-full gradient-highlight text-primary">
-                <Users className="h-5 w-5" />
-              </div>
-              <div className="text-sm">
-                <div className="font-semibold">Família e escola</div>
-                <div className="text-xs text-muted-foreground">juntas no aprendizado</div>
+              <div className="flex gap-2 text-primary">
+                {[1, 2, 3].map((i) => (
+                  <Star key={i} size={15} fill="currentColor" />
+                ))}
               </div>
             </div>
           </div>
         </div>
       </section>
-
+      <nav aria-label="Destaques do colégio" className="border-b border-border bg-white">
+        <div className="mx-auto grid max-w-4xl grid-cols-3 gap-y-5 px-3 py-7 sm:grid-cols-6">
+          {(
+            [
+              { label: "Ensino", to: "/segmentos", icon: BookOpen },
+              { label: "Eventos", to: "/eventos", icon: CalendarDays },
+              { label: "Dia a dia", to: "/blog", icon: Newspaper },
+              { label: "Galeria", to: "/galeria", icon: Images },
+              { label: "Contato", to: "/contato", icon: MessageCircle },
+            ] as const
+          ).map((item) => (
+            <Link key={item.to} to={item.to} className="pjr-story">
+              <span>
+                <item.icon />
+              </span>
+              {item.label}
+            </Link>
+          ))}
+          <a
+            href="https://www.instagram.com/colegio_pjr/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pjr-story"
+          >
+            <span>
+              <Instagram />
+            </span>
+            Instagram
+          </a>
+        </div>
+      </nav>
       {/* SOBRE RESUMO */}
       <section className="container mx-auto px-4 md:px-6 py-20">
         <div className="grid md:grid-cols-2 gap-12 items-center">

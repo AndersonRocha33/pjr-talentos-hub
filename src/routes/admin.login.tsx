@@ -1,3 +1,4 @@
+import crest from "@/assets/brasao-pjr.jpg";
 import { z } from "zod";
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -6,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/PasswordInput";
 import { Label } from "@/components/ui/label";
-import { GraduationCap } from "lucide-react";
+
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/admin/login")({
@@ -104,9 +105,7 @@ function LoginPage() {
     <div className="min-h-screen grid place-items-center px-4 gradient-hero">
       <div className="w-full max-w-md rounded-3xl bg-card text-card-foreground p-8 shadow-2xl border border-border">
         <Link to="/" className="flex items-center gap-2.5 mb-8">
-          <div className="grid h-10 w-10 place-items-center rounded-lg gradient-hero text-[var(--highlight)]">
-            <GraduationCap className="h-5 w-5" />
-          </div>
+          <img src={crest} alt="" width="48" height="48" className="h-12 w-12 rounded-full" />
           <div>
             <div className="font-display text-lg text-primary">Colégio PJR</div>
             <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">

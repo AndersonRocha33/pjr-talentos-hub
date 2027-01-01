@@ -9,11 +9,15 @@ createServer(async (req, res) => {
       res.writeHead(403).end();
       return;
     }
-    if (/^\/assets\/[\w.-]+\.(css|js)$/.test(url.pathname)) {
+    if (/^\/assets\/[\w.-]+\.(css|js|jpg)$/.test(url.pathname)) {
       const file = await readFile("dist/client" + url.pathname);
       res
         .writeHead(200, {
-          "Content-Type": url.pathname.endsWith("js") ? "text/javascript" : "text/css",
+          "Content-Type": url.pathname.endsWith(".jpg")
+            ? "image/jpeg"
+            : url.pathname.endsWith("js")
+              ? "text/javascript"
+              : "text/css",
         })
         .end(file);
       return;

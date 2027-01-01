@@ -7,7 +7,7 @@
 /* Colégio PJR — vermelho e branco */
 
 @theme inline {
-  --font-display: "Fraunces", Georgia, serif;
+  --font-display: "Montserrat", "Arial Black", Arial, sans-serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -50,7 +50,7 @@
   --brand-red: #c4122e;
   --brand-deep: #920d24;
   --background: #ffffff;
-  --foreground: #241e20;
+  --foreground: #142644;
   --card: #ffffff;
   --card-foreground: var(--foreground);
   --popover: var(--card);
@@ -125,7 +125,8 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    font-weight: 800;
+    letter-spacing: -0.035em;
   }
 }
 
@@ -137,5 +138,76 @@
   }
   .gradient-highlight {
     background: linear-gradient(135deg, var(--secondary), var(--accent));
+  }
+}
+
+@layer components {
+  .pjr-poster::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(#fff 1px, transparent 1.4px);
+    background-size: 12px 12px;
+    opacity: 0.25;
+    mask-image: linear-gradient(110deg, transparent 49%, black);
+  }
+  .pjr-poster::after {
+    content: "";
+    position: absolute;
+    width: 55%;
+    height: 85%;
+    right: -20%;
+    bottom: -67%;
+    transform: rotate(-19deg);
+    border-radius: 50%;
+    background: #142644;
+    box-shadow: 0 -10px white;
+  }
+  .pjr-seal {
+    z-index: 1;
+    box-shadow:
+      0 0 0 9px #ffffff35,
+      0 0 0 11px #ffffffa6,
+      0 18px 36px #60001755;
+  }
+  .pjr-seal::before,
+  .pjr-seal::after {
+    content: "";
+    position: absolute;
+    inset: 3%;
+    border: 2px solid var(--brand-red);
+    border-radius: 50%;
+  }
+  .pjr-seal::after {
+    inset: -9%;
+    border: 3px solid transparent;
+    border-right-color: white;
+    border-left-color: white;
+    transform: rotate(35deg);
+  }
+  .pjr-story {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: #142644;
+  }
+  .pjr-story span {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--brand-red);
+    color: white;
+    border: 3px solid white;
+    outline: 2px solid var(--brand-red);
+    transition: background 0.18s;
+  }
+  .pjr-story:is(:hover, :focus-visible) span {
+    background: #142644;
+    outline-color: #142644;
   }
 }
