@@ -78,7 +78,7 @@ function PostPage() {
           <img
             src={post.cover_image}
             alt={post.title}
-            className="mt-8 w-full rounded-2xl aspect-[16/9] object-cover"
+            className="mx-auto mt-8 block h-auto w-auto max-w-full object-contain"
           />
         )}
         <div className="mt-8 prose prose-lg max-w-none text-foreground/85 leading-relaxed whitespace-pre-wrap">

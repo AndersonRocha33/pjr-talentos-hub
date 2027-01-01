@@ -57,7 +57,25 @@ export async function validatePanel(email, password, visitor) {
     const save = async () => form.getByRole("button", { name: "Salvar" }).click();
     async function upload(folder) {
       stage = "imagem " + folder;
-      const buffer = await page.locator("h1").first().screenshot();
+      const buffer =
+        folder === "posts"
+          ? Buffer.from(
+              await page.evaluate(() => {
+                const poster = document.createElement("canvas");
+                poster.width = 382;
+                poster.height = 515;
+                const ctx = poster.getContext("2d");
+                ctx.fillStyle = "white";
+                ctx.fillRect(0, 0, 382, 515);
+                ctx.fillStyle = "red";
+                ctx.strokeRect(1, 1, 380, 513);
+                ctx.fillText("Topo", 10, 12);
+                ctx.fillText("Rodapé", 10, 510);
+                return poster.toDataURL().split(",")[1];
+              }),
+              "base64",
+            )
+          : await page.locator("h1").first().screenshot();
       page.once("dialog", (dialog) => dialog.accept());
       await form
         .locator("input[type=file]")
@@ -85,6 +103,7 @@ export async function validatePanel(email, password, visitor) {
     await form.locator("textarea").last().fill("Texto da feira");
     await page.locator("#pub").click();
     await upload("posts");
+    await expect(form.locator("img")).toHaveCSS("object-fit", "contain");
     stage = "rascunho";
     await save();
     const post = page.locator("tbody tr").filter({ hasText: "Feira de leitura" });
@@ -101,11 +120,23 @@ export async function validatePanel(email, password, visitor) {
     await save();
     await expect(post).toContainText("Publicado");
     stage = "blog público";
+    const cover = guest.getByRole("img", { name: "Feira de leitura revisada" });
+    await guest.goto("/");
+    await expect(cover).toHaveCSS("object-fit", "contain");
     await guest.goto("/blog");
+    await expect(cover).toHaveCSS("object-fit", "contain");
     await guest.getByText("Feira de leitura revisada", { exact: true }).click();
     stage = "navegação para a postagem";
     await guest.waitForURL(baseURL + "/blog/feira-de-leitura");
     stage = "leitura do conteúdo";
+    for (const width of [375, 1366]) {
+      await guest.setViewportSize({ width, height: 800 });
+      await expect(cover).toHaveCSS("object-fit", "contain");
+      await expect.poll(() => cover.evaluate((img) => img.naturalHeight)).toBe(515);
+      const box = await cover.boundingBox();
+      expect(box.width).toBeLessThanOrEqual(Math.min(width, 382));
+      expect(box.height / box.width).toBeCloseTo(515 / 382, 2);
+    }
     await guest.getByText("Texto da feira", { exact: true }).waitFor();
     await remove(post, "posts", "Feira de leitura revisada");
     console.log(
