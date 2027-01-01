@@ -46,3 +46,15 @@ export const publication = z
       .optional(),
   })
   .passthrough();
+
+export async function validatePdf(file: File) {
+  if (
+    file.type !== "application/pdf" ||
+    !/\.pdf$/i.test(file.name) ||
+    file.size > 5 * 1024 * 1024 ||
+    !/^%PDF-\d\.\d/.test(await file.slice(0, 8).text()) ||
+    !/%%EOF\s*$/.test(await file.slice(-1024).text())
+  ) {
+    throw Error("PDF inválido");
+  }
+}

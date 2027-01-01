@@ -79,7 +79,7 @@ function EventEditor() {
   async function save(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
-    const payload = { ...form, event_date: form.event_date || null };
+    const payload = { ...form, image: form.image || null, event_date: form.event_date || null };
     try {
       if (!publication.safeParse(payload).success) {
         toast.error("Confira o título e o endereço da publicação.");
@@ -171,6 +171,27 @@ function EventEditor() {
         <aside className="space-y-5">
           <div className="rounded-2xl bg-card border border-border p-5">
             <Label>Imagem</Label>
+            <p className="text-xs text-muted-foreground mt-1">
+              A foto do evento também aparece na galeria pública.
+            </p>
+            {form.image && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="mt-2"
+                onClick={() => {
+                  if (
+                    window.confirm(
+                      "Retirar a foto do evento e da galeria ao salvar? O arquivo continuará acessível pelo link público.",
+                    )
+                  )
+                    setForm((current) => ({ ...current, image: "" }));
+                }}
+              >
+                Retirar foto
+              </Button>
+            )}
             {form.image && (
               <img
                 src={form.image}

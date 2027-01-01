@@ -47,6 +47,27 @@ check(
 const response = await fetch(signed.data.signedUrl, { redirect: "error" });
 check(response.ok && (await response.text()).startsWith("%PDF"), "Leitura assinada");
 check(!(await user.auth.signOut()).error, "Encerramento de sessão");
+const start = Date.now();
+async function denied(client) {
+  const storage = client.storage.from(bucket);
+  const list = await storage.list();
+  check(!list.data?.length, "Listagem privada");
+  check(!(await storage.createSignedUrl(path, 60)).data?.signedUrl, "Assinatura restrita");
+  check(!(await storage.download(path)).data, "Download restrito");
+}
+await denied(user);
+const other = createClient(url, env.ANON_KEY, options);
+const ordinary = randomUUID() + "@example.com";
+check(
+  (await admin.auth.admin.createUser({ email: ordinary, password, email_confirm: true })).data.user,
+  "Conta sem papel",
+);
+check(
+  (await other.auth.signInWithPassword({ email: ordinary, password })).data.session,
+  "Sessão sem papel",
+);
+await denied(other);
+check(!(await other.auth.signOut()).error, "Saída sem papel");
 console.log("Cadastro bloqueado, login por senha, documento privado e logout validados.");
 
 Object.assign(process.env, {
@@ -65,6 +86,10 @@ try {
   await server.listen();
   const { validatePanel } = await import("./painel.mjs");
   await validatePanel(email, password, user);
+  await new Promise((resolve) => setTimeout(resolve, Math.max(0, 66000 - (Date.now() - start))));
+  const expired = await fetch(signed.data.signedUrl, { redirect: "error", cache: "no-store" });
+  check([400, 401, 403, 404].includes(expired.status), "Expiração do link privado");
+  console.log("Acesso restrito e expiração do link de 60 segundos validados.");
 } finally {
   await server.close();
 }

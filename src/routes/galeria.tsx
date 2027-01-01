@@ -20,12 +20,18 @@ type Event = { id: string; title: string; image: string | null };
 
 function GaleriaPage() {
   const [items, setItems] = useState<Event[]>([]);
+  const [status, setStatus] = useState<"loading" | "error" | "ready">("loading");
   useEffect(() => {
     supabase
       .from("events")
       .select("id,title,image")
       .not("image", "is", null)
-      .then(({ data }) => setItems((data ?? []) as Event[]));
+      .neq("image", "")
+      .order("created_at", { ascending: false })
+      .then(({ data, error }) => {
+        setItems((data ?? []).filter((item) => item.image?.trim()));
+        setStatus(error ? "error" : "ready");
+      });
   }, []);
 
   return (
@@ -39,7 +45,13 @@ function GaleriaPage() {
         </div>
       </section>
       <section className="container mx-auto px-4 md:px-6 py-16">
-        {items.length === 0 ? (
+        {status !== "ready" ? (
+          <p role="status">
+            {status === "loading"
+              ? "Carregando fotos…"
+              : "Não foi possível carregar as fotos. Atualize a página."}
+          </p>
+        ) : items.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-border bg-card/50 p-12 text-center text-muted-foreground">
             Em breve novas fotos.
           </div>

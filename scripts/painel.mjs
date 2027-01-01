@@ -21,6 +21,32 @@ export async function validatePanel(email, password, visitor) {
     await page.locator("#password").fill(password);
     await page.getByRole("button", { name: "Entrar" }).click();
     await page.waitForURL(baseURL + "/admin");
+    stage = "documento privado";
+    const pdf = page.getByLabel("Arquivo PDF");
+    await pdf.setInputFiles({
+      name: "invalido.pdf",
+      mimeType: "application/pdf",
+      buffer: Buffer.from("invalido"),
+    });
+    await page.getByRole("button", { name: "Enviar PDF" }).click();
+    await page
+      .getByText(/Falha no envio/)
+      .first()
+      .waitFor();
+    await pdf.setInputFiles({
+      name: "Manual.pdf",
+      mimeType: "application/pdf",
+      buffer: Buffer.from("%PDF-1.4\n%%EOF"),
+    });
+    await page.getByRole("button", { name: "Enviar PDF" }).click();
+    const row = page.getByRole("listitem").filter({ hasText: "Manual.pdf" });
+    await row.waitFor();
+    stage = "download privado";
+    const pending = page.waitForEvent("download");
+    await row.getByRole("button", { name: "Baixar PDF" }).click();
+    const download = await pending;
+    expect(await download.failure()).toBeNull();
+    console.log("PDF inválido recusado, envio e download privados validados.");
     const form = page.locator("form");
     const title = form.locator("input:not([type=file]):not([type=hidden])").first();
     const save = async () => form.getByRole("button", { name: "Salvar" }).click();
@@ -94,6 +120,18 @@ export async function validatePanel(email, password, visitor) {
     await guest.goto("/eventos");
     const card = guest.locator("article").filter({ hasText: "Oficina de leitura" });
     await expect(card).toContainText("12/03/2031");
+    stage = "galeria pública";
+    await guest.goto("/galeria");
+    const photo = guest.getByRole("img", { name: "Oficina de leitura", exact: true });
+    for (const width of [375, 1366]) {
+      await guest.setViewportSize({ width, height: 800 });
+      await photo.scrollIntoViewIfNeeded();
+      await expect.poll(() => photo.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+      expect(await guest.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
+    }
+    await guest.goto("/eventos");
     stage = "editar categoria";
     await event.locator("a").click();
     await title.fill("Oficina de leitura revisada");
@@ -107,6 +145,17 @@ export async function validatePanel(email, password, visitor) {
     await section.getByText("Oficina de leitura revisada", { exact: true }).waitFor();
     await expect(card).toHaveCount(1);
     await expect(card).toContainText("12/03/2031");
+    stage = "retirada da galeria";
+    await guest.goto("/galeria");
+    await guest.getByRole("img", { name: "Oficina de leitura revisada" }).waitFor();
+    await event.locator("a").click();
+    page.once("dialog", (dialog) => dialog.accept());
+    await page.getByRole("button", { name: "Retirar foto" }).click();
+    await save();
+    await event.waitFor();
+    await guest.reload();
+    await guest.getByText("Em breve novas fotos.").waitFor();
+    await expect(guest.locator("figure")).toHaveCount(0);
     await remove(event, "events", "Oficina de leitura revisada");
     console.log("Evento validado com imagem, data, duas categorias, leitura pública e exclusão.");
   } catch {

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { FileText, Calendar, Plus } from "lucide-react";
+import { PrivateDocuments } from "@/components/PrivateDocuments";
 
 export const Route = createFileRoute("/admin/")({
   component: AdminHome,
@@ -49,7 +50,7 @@ function AdminHome() {
         </div>
       </div>
 
-      <div className="mt-10 flex gap-3">
+      <div className="mt-10 flex flex-wrap gap-3">
         <Link to="/admin/posts/$id" params={{ id: "novo" }}>
           <Button variant="hero">
             <Plus className="h-4 w-4" /> Nova postagem
@@ -61,6 +62,7 @@ function AdminHome() {
           </Button>
         </Link>
       </div>
+      <PrivateDocuments />
     </div>
   );
 }
