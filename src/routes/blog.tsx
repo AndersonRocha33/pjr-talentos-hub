@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useMatch } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { supabase } from "@/integrations/supabase/client";
@@ -27,6 +27,11 @@ type Post = {
 };
 
 function BlogPage() {
+  const detail = useMatch({ from: "/blog/$slug", shouldThrow: false });
+  return detail ? <Outlet /> : <PostList />;
+}
+
+function PostList() {
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
 

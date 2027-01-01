@@ -72,6 +72,9 @@ export async function validatePanel(email, password, visitor) {
     stage = "blog público";
     await guest.goto("/blog");
     await guest.getByText("Feira de leitura revisada", { exact: true }).click();
+    stage = "navegação para a postagem";
+    await guest.waitForURL(baseURL + "/blog/feira-de-leitura");
+    stage = "leitura do conteúdo";
     await guest.getByText("Texto da feira", { exact: true }).waitFor();
     await remove(post, "posts", "Feira de leitura revisada");
     console.log(
