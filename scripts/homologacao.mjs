@@ -48,3 +48,23 @@ const response = await fetch(signed.data.signedUrl, { redirect: "error" });
 check(response.ok && (await response.text()).startsWith("%PDF"), "Leitura assinada");
 check(!(await user.auth.signOut()).error, "Encerramento de sessão");
 console.log("Cadastro bloqueado, login por senha, documento privado e logout validados.");
+
+Object.assign(process.env, {
+  VITE_SUPABASE_URL: url,
+  VITE_SUPABASE_PUBLISHABLE_KEY: env.ANON_KEY,
+  SUPABASE_URL: url,
+  SUPABASE_PUBLISHABLE_KEY: env.ANON_KEY,
+  SUPABASE_SERVICE_ROLE_KEY: env.SERVICE_ROLE_KEY,
+});
+const { createServer } = await import("vite");
+const server = await createServer({
+  logLevel: "silent",
+  server: { host: "127.0.0.1", port: 4173, strictPort: true },
+});
+try {
+  await server.listen();
+  const { validatePanel } = await import("./painel.mjs");
+  await validatePanel(email, password, user);
+} finally {
+  await server.close();
+}

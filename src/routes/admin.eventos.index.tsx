@@ -83,7 +83,7 @@ function EventsList() {
                     </div>
                   </td>
                   <td className="px-5 py-3 text-muted-foreground hidden md:table-cell">
-                    {e.event_date ? new Date(e.event_date).toLocaleDateString("pt-BR") : "—"}
+                    {e.event_date ? e.event_date.split("-").reverse().join("/") : "—"}
                   </td>
                   <td className="px-5 py-3">
                     <span className="inline-block px-2 py-0.5 rounded-full text-xs bg-secondary text-secondary-foreground">

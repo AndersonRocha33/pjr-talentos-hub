@@ -27,6 +27,7 @@ function slugify(s: string) {
 function PostEditor() {
   const { id } = Route.useParams();
   const isNew = id === "novo";
+  const [customSlug, setCustomSlug] = useState(false);
   const nav = useNavigate();
   const [loading, setLoading] = useState(!isNew);
   const [saving, setSaving] = useState(false);
@@ -140,7 +141,7 @@ function PostEditor() {
                 setForm({
                   ...form,
                   title: e.target.value,
-                  slug: form.slug || slugify(e.target.value),
+                  slug: isNew && !customSlug ? slugify(e.target.value) : form.slug,
                 })
               }
             />
@@ -149,7 +150,11 @@ function PostEditor() {
             <Label>Slug (URL)</Label>
             <Input
               value={form.slug}
-              onChange={(e) => setForm({ ...form, slug: slugify(e.target.value) })}
+              onChange={(e) => {
+                setCustomSlug(!!e.target.value);
+                setForm({ ...form, slug: e.target.value });
+              }}
+              onBlur={() => setForm((current) => ({ ...current, slug: slugify(current.slug) }))}
             />
           </div>
           <div>

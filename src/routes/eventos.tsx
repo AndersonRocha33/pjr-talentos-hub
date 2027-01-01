@@ -41,6 +41,7 @@ function EventosPage() {
   }, []);
 
   const dia = items.filter((e) => e.category === "dia_a_dia");
+  const principais = items.filter((e) => e.category === "principal");
 
   return (
     <SiteLayout>
@@ -61,6 +62,28 @@ function EventosPage() {
           Datas tradicionais que marcam o ano letivo no PJR.
         </p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {principais.map((e) => (
+            <article key={e.id} className="rounded-2xl bg-card border border-border p-6">
+              {e.image && (
+                <img
+                  src={e.image}
+                  alt=""
+                  className="mb-4 aspect-video w-full rounded-xl object-cover"
+                />
+              )}
+              {e.event_date && (
+                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--gold)]">
+                  <Star className="h-3.5 w-3.5" /> {e.event_date.split("-").reverse().join("/")}
+                </div>
+              )}
+              <h3 className="mt-2 font-display text-xl text-primary">{e.title}</h3>
+              {e.description && (
+                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                  {e.description}
+                </p>
+              )}
+            </article>
+          ))}
           {MAIN_EVENTS.map((e) => (
             <div
               key={e.title}
@@ -104,7 +127,7 @@ function EventosPage() {
                     {e.event_date && (
                       <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                         <Calendar className="h-3.5 w-3.5" />
-                        {new Date(e.event_date).toLocaleDateString("pt-BR")}
+                        {e.event_date.split("-").reverse().join("/")}
                       </div>
                     )}
                     <h3 className="mt-2 font-display text-xl text-primary">{e.title}</h3>

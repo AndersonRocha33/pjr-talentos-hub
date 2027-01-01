@@ -36,7 +36,8 @@ jobs:
           version: 3.8.0
       - run: supabase start > /dev/null
       - run: psql postgresql://postgres:postgres@127.0.0.1:54322/postgres -v ON_ERROR_STOP=1 -f supabase/tests/permissions.sql
-      - name: Homologação descartável de Auth e Storage
+      - run: npx playwright install --with-deps chromium --only-shell
+      - name: Homologação descartável de Auth, Storage, postagens e eventos
         run: node scripts/homologacao.mjs
   segredos:
     runs-on: ubuntu-latest
