@@ -2,6 +2,9 @@ import { createMiddleware, createStart } from "@tanstack/react-start";
 const security = createMiddleware().server(async ({ next, request }) => {
   const result = await next();
   const headers = result.response.headers;
+  if (import.meta.env.MODE !== "production" || new URL(request.url).pathname.startsWith("/admin")) {
+    headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("X-Frame-Options", "DENY");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");

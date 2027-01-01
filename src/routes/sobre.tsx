@@ -11,7 +11,7 @@ export const Route = createFileRoute("/sobre")({
       {
         name: "description",
         content:
-          "Conheça a história, missão, visão e valores do Colégio PJR. Mais de 30 anos lapidando talentos com amor e excelência.",
+          "Conheça a história, a proposta pedagógica e os valores do Colégio PJR, da Educação Infantil ao Ensino Médio.",
       },
       { property: "og:title", content: "Sobre o Colégio PJR" },
       { property: "og:description", content: "História, missão, visão e proposta pedagógica." },
@@ -48,14 +48,9 @@ function SobrePage() {
             sejam verdadeiramente acolhidos, conhecidos e desafiados a crescer.
           </p>
           <p>
-            Ao longo das décadas, ampliamos nossos segmentos, modernizamos nossa estrutura e
-            atualizamos nossa proposta pedagógica — sem nunca perder a essência: o cuidado
-            individual com cada aluno e o compromisso com a verdade, a beleza e o bem.
-          </p>
-          <p>
-            Hoje, o PJR é referência em formação integral, oferecendo Educação Infantil, Ensino
-            Fundamental e Ensino Médio com resultados consistentes em vestibulares e, sobretudo, na
-            vida.
+            Hoje, acompanhamos os alunos da Educação Infantil ao Ensino Médio. Em cada etapa,
+            buscamos respeitar o ritmo de aprendizagem de cada um e manter as famílias próximas da
+            vida escolar.
           </p>
         </div>
       </section>

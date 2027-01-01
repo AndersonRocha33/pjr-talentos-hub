@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Facebook, MessageCircle, MapPin, GraduationCap } from "lucide-react";
-import { whatsappLink } from "@/lib/whatsapp";
+import { LOCATION_MESSAGE, whatsappLink } from "@/lib/whatsapp";
 
 export function SiteFooter() {
   return (
@@ -19,8 +19,8 @@ export function SiteFooter() {
             </div>
           </div>
           <p className="text-sm text-primary-foreground/70 max-w-md leading-relaxed">
-            “Educar é conduzir com amor.” Há décadas formando talentos com base sólida, valores
-            cristãos e excelência pedagógica.
+            “Educar é conduzir com amor.” Da Educação Infantil ao Ensino Médio, o PJR une
+            conhecimento, valores cristãos e formação humana.
           </p>
         </div>
 
@@ -65,7 +65,14 @@ export function SiteFooter() {
           <ul className="space-y-3 text-sm text-primary-foreground/80">
             <li className="flex items-start gap-2">
               <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-[var(--gold)]" />
-              <span>Endereço da escola — Fortaleza/CE</span>
+              <a
+                href={whatsappLink(LOCATION_MESSAGE)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[var(--gold)]"
+              >
+                Pedir localização pelo WhatsApp
+              </a>
             </li>
             <li>
               <a
@@ -107,6 +114,9 @@ export function SiteFooter() {
           <p>
             © {new Date().getFullYear()} Colégio Padre João da Rocha. Todos os direitos reservados.
           </p>
+          <Link to="/contato" hash="privacidade" className="hover:text-[var(--gold)]">
+            Privacidade
+          </Link>
           <Link to="/admin" className="hover:text-[var(--gold)]">
             Área administrativa
           </Link>

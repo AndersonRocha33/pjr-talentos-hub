@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import { InquiryForm } from "@/components/InquiryForm";
-import { whatsappLink } from "@/lib/whatsapp";
+import { LOCATION_MESSAGE, whatsappLink } from "@/lib/whatsapp";
 import { Instagram, Facebook, MapPin, MessageCircle, Phone } from "lucide-react";
 
 export const Route = createFileRoute("/contato")({
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/contato")({
       {
         name: "description",
         content:
-          "Fale com o Colégio PJR pelo WhatsApp, Instagram ou Facebook. Endereço e localização no mapa.",
+          "Fale com a secretaria do Colégio PJR, peça a localização da escola e agende uma visita.",
       },
       { property: "og:title", content: "Contato — Colégio PJR" },
     ],
@@ -89,32 +89,55 @@ function ContatoPage() {
               <div className="font-semibold text-primary">/LapidamosTalentos</div>
             </div>
           </a>
-          <div className="flex items-center gap-4 rounded-2xl bg-card border border-border p-5">
+          <a
+            href={whatsappLink(LOCATION_MESSAGE)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-4 rounded-2xl bg-card border border-border p-5 hover:border-[var(--gold)]/60"
+          >
             <div className="grid h-12 w-12 place-items-center rounded-xl bg-secondary text-primary">
               <MapPin className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-xs uppercase tracking-wider text-muted-foreground">Endereço</div>
-              <div className="font-semibold text-primary">Fortaleza — CE</div>
-              <div className="text-xs text-muted-foreground">
-                (endereço completo a ser informado)
+              <div className="text-xs uppercase tracking-wider text-muted-foreground">
+                Visite o colégio
               </div>
+              <div className="font-semibold text-primary">Pedir localização pelo WhatsApp</div>
             </div>
-          </div>
+          </a>
         </div>
 
         <div className="min-w-0 row-start-1 lg:col-start-2">
           <InquiryForm />
         </div>
-        <div className="lg:col-span-2 rounded-2xl overflow-hidden border border-border bg-card min-h-[400px]">
-          <iframe
-            title="Localização Colégio PJR"
-            src="https://www.google.com/maps?q=Fortaleza,+CE&output=embed"
-            className="w-full h-full min-h-[400px] border-0"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-        </div>
+        <section
+          id="privacidade"
+          className="lg:col-span-2 scroll-mt-24 space-y-3 rounded-2xl border border-border bg-card p-6 text-sm leading-relaxed"
+        >
+          <h2 className="font-display text-2xl text-primary">Privacidade no atendimento</h2>
+          <p>
+            Ao revisar a mensagem, o texto fica no seu navegador. Ao abrir o WhatsApp, o texto é
+            compartilhado com o aplicativo. Você decide se quer enviá-lo à secretaria.
+          </p>
+          <p>
+            Os links de matrícula abrem uma conversa no WhatsApp. A equipe pode registrar
+            manualmente o nome e o telefone do responsável, a etapa de ensino e anotações para
+            acompanhar o atendimento.
+          </p>
+          <p>
+            Evite enviar documentos ou dados de alunos na primeira conversa. Para consultar,
+            corrigir ou solicitar a exclusão de informações,{" "}
+            <a
+              className="font-medium text-primary underline"
+              href={whatsappLink("Olá! Gostaria de falar com a secretaria sobre privacidade.")}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              fale com a secretaria
+            </a>
+            .
+          </p>
+        </section>
       </section>
     </SiteLayout>
   );

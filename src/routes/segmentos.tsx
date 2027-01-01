@@ -43,6 +43,8 @@ function SegmentosPage() {
         {SEGMENTS.map((s, idx) => (
           <div
             key={s.slug}
+            id={s.slug}
+            style={{ scrollMarginTop: "6rem" }}
             className={`grid lg:grid-cols-2 gap-10 items-center ${idx % 2 ? "lg:[&>div:first-child]:order-2" : ""}`}
           >
             <div>

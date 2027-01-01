@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowRight, Heart, Sparkles, BookOpen, Users, Award, Quote } from "lucide-react";
+import { ArrowRight, Heart, Sparkles, BookOpen, Users, Award } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { whatsappLink } from "@/lib/whatsapp";
-import { SEGMENTS, MAIN_EVENTS, TESTIMONIALS } from "@/lib/site-data";
+import { SEGMENTS, MAIN_EVENTS } from "@/lib/site-data";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/")({
@@ -48,8 +48,7 @@ function HomePage() {
               <span className="text-gradient-gold">Lapidamos Talentos</span>
             </h1>
             <p className="mt-5 text-base md:text-lg text-primary-foreground/80 max-w-xl leading-relaxed">
-              Há décadas formando crianças e jovens com tradição, valores cristãos e excelência
-              pedagógica.{" "}
+              Da Educação Infantil ao Ensino Médio, unimos valores cristãos e excelência pedagógica.{" "}
               <em className="text-[var(--gold)] not-italic">Educar é conduzir com amor.</em>
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -93,8 +92,8 @@ function HomePage() {
                 <Users className="h-5 w-5" />
               </div>
               <div className="text-sm">
-                <div className="font-semibold">+1.200 famílias</div>
-                <div className="text-xs text-muted-foreground">confiam no PJR</div>
+                <div className="font-semibold">Família e escola</div>
+                <div className="text-xs text-muted-foreground">juntas no aprendizado</div>
               </div>
             </div>
           </div>
@@ -136,18 +135,20 @@ function HomePage() {
           </div>
           <div className="grid grid-cols-2 gap-4">
             {[
-              { v: "30+", l: "anos de história" },
-              { v: "100%", l: "aprovação no Médio" },
-              { v: "3", l: "segmentos completos" },
-              { v: "+1.2k", l: "famílias atendidas" },
+              { v: "Educação Infantil", l: "Aprender brincando", hash: "infantil" },
+              { v: "Ensino Fundamental", l: "Leitura, escrita e autonomia", hash: "fundamental" },
+              { v: "Ensino Médio", l: "Preparação para o futuro", hash: "medio" },
+              { v: "Visite o PJR", l: "Fale com a secretaria", hash: undefined },
             ].map((s) => (
-              <div
+              <Link
+                to={s.hash ? "/segmentos" : "/contato"}
+                hash={s.hash}
                 key={s.l}
-                className="rounded-2xl bg-card border border-border p-6 shadow-[var(--shadow-soft)]"
+                className="min-w-0 rounded-2xl bg-card border border-border p-3 sm:p-6 shadow-[var(--shadow-soft)] hover:border-[var(--gold)]"
               >
-                <div className="font-display text-3xl text-primary">{s.v}</div>
+                <div className="font-display text-lg sm:text-2xl text-primary">{s.v}</div>
                 <div className="mt-1 text-sm text-muted-foreground">{s.l}</div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -273,30 +274,6 @@ function HomePage() {
               ))}
             </div>
           )}
-        </div>
-      </section>
-
-      {/* DEPOIMENTOS */}
-      <section className="container mx-auto px-4 md:px-6 py-20">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs uppercase tracking-[0.25em] text-[var(--gold)] font-semibold">
-            Famílias PJR
-          </span>
-          <h2 className="mt-3 font-display text-3xl md:text-4xl text-primary">
-            Quem vive a escola, recomenda
-          </h2>
-        </div>
-        <div className="grid md:grid-cols-3 gap-6">
-          {TESTIMONIALS.map((t) => (
-            <div
-              key={t.name}
-              className="rounded-2xl bg-card border border-border p-7 shadow-[var(--shadow-soft)]"
-            >
-              <Quote className="h-7 w-7 text-[var(--gold)]" />
-              <p className="mt-4 text-foreground/80 leading-relaxed italic">“{t.quote}”</p>
-              <div className="mt-5 text-sm font-semibold text-primary">{t.name}</div>
-            </div>
-          ))}
         </div>
       </section>
 
