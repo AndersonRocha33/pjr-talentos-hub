@@ -27,14 +27,54 @@ export const SEGMENTS = [
 
 export const MAIN_EVENTS = [
   {
+    title: "Planejamento dos Professores",
+    month: "Janeiro",
+    description: "Formação continuada e alinhamento pedagógico.",
+  },
+  {
+    title: "Baile de Carnaval",
+    month: "Fevereiro",
+    description: "Fantasias, música e brincadeiras para celebrar o Carnaval na escola.",
+  },
+  {
+    title: "Dia da Mulher",
+    month: "Março",
+    description: "Homenagem às mulheres que fazem parte da nossa comunidade escolar.",
+  },
+  {
+    title: "Festa da Páscoa",
+    month: "Março",
+    description: "Encontro para celebrar a Páscoa e refletir sobre esperança e partilha.",
+  },
+  {
+    title: "Dia do Trabalho",
+    month: "Maio",
+    description: "Reflexões sobre profissões e dignidade do trabalho.",
+  },
+  {
     title: "Dia das Mães",
     month: "Maio",
     description: "Homenagem das turmas com apresentações e momentos em família.",
   },
   {
+    title: "Festa Junina",
+    month: "Junho",
+    description: "Quadrilhas, brincadeiras e comidas típicas celebram as tradições juninas.",
+  },
+  {
+    title: "Férias",
+    month: "Julho",
+    description: "Pausa nas aulas para descansar e aproveitar o tempo em família.",
+  },
+  {
     title: "Dia dos Pais",
     month: "Agosto",
     description: "Celebração com atividades especiais entre pais e filhos.",
+  },
+  {
+    title: "Dia do Estudante",
+    month: "Agosto",
+    description: "Celebração do protagonismo dos nossos alunos.",
   },
   {
     title: "7 de Setembro",
@@ -52,19 +92,14 @@ export const MAIN_EVENTS = [
     description: "Reconhecimento aos educadores que constroem o futuro.",
   },
   {
-    title: "Dia do Estudante",
-    month: "Agosto",
-    description: "Celebração do protagonismo dos nossos alunos.",
+    title: "Feira da Robótica",
+    month: "Outubro",
+    description: "Os alunos apresentam seus projetos de programação e robótica.",
   },
   {
-    title: "Dia do Trabalho",
-    month: "Maio",
-    description: "Reflexões sobre profissões e dignidade do trabalho.",
-  },
-  {
-    title: "Planejamento dos Professores",
-    month: "Janeiro / Julho",
-    description: "Formação continuada e alinhamento pedagógico.",
+    title: "Feira do Empreendedorismo",
+    month: "Novembro",
+    description: "As turmas apresentam ideias de negócios e compartilham o que aprenderam.",
   },
   {
     title: "Formatura ABC",
@@ -80,6 +115,16 @@ export const MAIN_EVENTS = [
     title: "Formatura 3º ano",
     month: "Dezembro",
     description: "Despedida emocionante de quem segue para a universidade.",
+  },
+  {
+    title: "Natal em Família",
+    month: "Dezembro",
+    description: "Celebração de Natal com as famílias e a comunidade escolar.",
+  },
+  {
+    title: "Feira do Conhecimento",
+    month: "Mês a definir",
+    description: "Os estudantes compartilham pesquisas, experiências e descobertas.",
   },
 ] as const;
 

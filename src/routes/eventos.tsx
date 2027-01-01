@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SiteLayout } from "@/components/SiteLayout";
-import { MAIN_EVENTS } from "@/lib/site-data";
+import { annualCalendar } from "@/lib/calendar";
 import { supabase } from "@/integrations/supabase/client";
 import { Calendar, Star } from "lucide-react";
 
@@ -41,7 +41,7 @@ function EventosPage() {
   }, []);
 
   const dia = items.filter((e) => e.category === "dia_a_dia");
-  const principais = items.filter((e) => e.category === "principal");
+  const principais = annualCalendar(items.filter((e) => e.category === "principal"));
 
   return (
     <SiteLayout>
@@ -63,7 +63,10 @@ function EventosPage() {
         </p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {principais.map((e) => (
-            <article key={e.id} className="rounded-2xl bg-card border border-border p-6">
+            <article
+              key={e.id}
+              className="rounded-2xl bg-card border border-border p-6 hover:border-[var(--highlight)]/60 hover:shadow-[var(--shadow-soft)] transition-all"
+            >
               {e.image && (
                 <img
                   src={e.image}
@@ -71,11 +74,9 @@ function EventosPage() {
                   className="mb-4 aspect-video w-full rounded-xl object-cover"
                 />
               )}
-              {e.event_date && (
-                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--highlight)]">
-                  <Star className="h-3.5 w-3.5" /> {e.event_date.split("-").reverse().join("/")}
-                </div>
-              )}
+              <div className="flex items-center gap-2 text-xs font-semibold text-[var(--highlight)] uppercase tracking-wider">
+                <Star className="h-3.5 w-3.5" /> {e.month}
+              </div>
               <h3 className="mt-2 font-display text-xl text-primary">{e.title}</h3>
               {e.description && (
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
@@ -83,18 +84,6 @@ function EventosPage() {
                 </p>
               )}
             </article>
-          ))}
-          {MAIN_EVENTS.map((e) => (
-            <div
-              key={e.title}
-              className="rounded-2xl bg-card border border-border p-6 hover:border-[var(--highlight)]/60 hover:shadow-[var(--shadow-soft)] transition-all"
-            >
-              <div className="flex items-center gap-2 text-xs font-semibold text-[var(--highlight)] uppercase tracking-wider">
-                <Star className="h-3.5 w-3.5" /> {e.month}
-              </div>
-              <h3 className="mt-2 font-display text-xl text-primary">{e.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{e.description}</p>
-            </div>
           ))}
         </div>
       </section>
