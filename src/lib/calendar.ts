@@ -36,12 +36,10 @@ export function annualCalendar(
     image: null,
     order: months.indexOf(e.month) + 1,
   }));
-  const scheduled = [...events]
-    .sort(compareDates)
-    .map((e) => ({
-      ...e,
-      month: e.event_date?.split("-").reverse().join("/") ?? "Mês a definir",
-      order: e.event_date ? Number(e.event_date.slice(5, 7)) : 13,
-    }));
+  const scheduled = [...events].sort(compareDates).map((e) => ({
+    ...e,
+    month: e.event_date?.split("-").reverse().join("/") ?? "Mês a definir",
+    order: e.event_date ? Number(e.event_date.slice(5, 7)) : 13,
+  }));
   return [...fixed, ...scheduled].sort((a, b) => a.order - b.order);
 }
