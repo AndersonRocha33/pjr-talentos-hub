@@ -19,6 +19,7 @@ import { Route as MatriculasRouteImport } from './routes/matriculas'
 import { Route as SegmentosRouteImport } from './routes/segmentos'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminInteressadosRouteImport } from './routes/admin.interessados'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AdminEventosIndexRouteImport } from './routes/admin.eventos.index'
@@ -76,6 +77,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminInteressadosRoute = AdminInteressadosRouteImport.update({
+  id: '/interessados',
+  path: '/interessados',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -117,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/matriculas': typeof MatriculasRoute
   '/segmentos': typeof SegmentosRoute
   '/sobre': typeof SobreRoute
+  '/admin/interessados': typeof AdminInteressadosRoute
   '/admin/login': typeof AdminLoginRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
   '/matriculas': typeof MatriculasRoute
   '/segmentos': typeof SegmentosRoute
   '/sobre': typeof SobreRoute
+  '/admin/interessados': typeof AdminInteressadosRoute
   '/admin/login': typeof AdminLoginRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/admin': typeof AdminIndexRoute
@@ -153,6 +161,7 @@ export interface FileRoutesById {
   '/matriculas': typeof MatriculasRoute
   '/segmentos': typeof SegmentosRoute
   '/sobre': typeof SobreRoute
+  '/admin/interessados': typeof AdminInteressadosRoute
   '/admin/login': typeof AdminLoginRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -173,6 +182,7 @@ export interface FileRouteTypes {
     | '/matriculas'
     | '/segmentos'
     | '/sobre'
+    | '/admin/interessados'
     | '/admin/login'
     | '/blog/$slug'
     | '/admin/'
@@ -190,6 +200,7 @@ export interface FileRouteTypes {
     | '/matriculas'
     | '/segmentos'
     | '/sobre'
+    | '/admin/interessados'
     | '/admin/login'
     | '/blog/$slug'
     | '/admin'
@@ -208,6 +219,7 @@ export interface FileRouteTypes {
     | '/matriculas'
     | '/segmentos'
     | '/sobre'
+    | '/admin/interessados'
     | '/admin/login'
     | '/blog/$slug'
     | '/admin/'
@@ -301,6 +313,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/interessados': {
+      id: '/admin/interessados'
+      path: '/interessados'
+      fullPath: '/admin/interessados'
+      preLoaderRoute: typeof AdminInteressadosRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/login': {
       id: '/admin/login'
       path: '/login'
@@ -347,6 +366,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
+  AdminInteressadosRoute: typeof AdminInteressadosRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminIndexRoute: typeof AdminIndexRoute
   AdminEventosIdRoute: typeof AdminEventosIdRoute
@@ -356,6 +376,7 @@ interface AdminRouteChildren {
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminInteressadosRoute: AdminInteressadosRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminEventosIdRoute: AdminEventosIdRoute,

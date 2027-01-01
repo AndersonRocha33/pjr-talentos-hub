@@ -38,3 +38,19 @@ Comunicar suspeitas ao responsável de TI do colégio por canal interno, sem ane
 ## Privacidade
 
 O colégio deve documentar finalidade, base legal, destinatários, prazo e responsável por cada conjunto de dados, incluindo imagens, formulários, WhatsApp, serviços de fontes, logs e cópias. Observar o [melhor interesse de crianças e adolescentes segundo a ANPD](https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-divulga-enunciado-sobre-o-tratamento-de-dados-pessoais-de-criancas-e-adolescentes). Validar direitos de imagem, autorizações e contratos antes de publicar. Evitar identificação de alunos, geolocalização e rotinas. Em pedidos de exclusão, verificar legitimidade, retirar referências e objetos autorizados, invalidar caches, registrar a decisão e reaplicar exclusões após restauração. A retenção e as exceções legais dependem do encarregado e do jurídico.
+
+## Interessados em matrículas
+
+O painel usa a migração 20270103000000. O atendimento começa com cadastro manual pela secretaria. A consulta pública continua no WhatsApp. Guarde somente dados do responsável e informações necessárias ao retorno. Não inclua documentos ou informações de crianças nas anotações. A secretaria define os prazos de retenção e acompanha os retornos no painel. Encerrar preserva o registro. Excluir remove o contato e mantém o identificador e a operação na auditoria.
+
+Para reverter sem perder contatos, retire a versão do painel que usa a tabela e, em uma migração de reversão aprovada, execute o bloco abaixo. A transferência mantém os registros no esquema privado, fora da API pública. Não remova a tabela nem a auditoria. Para reativar, devolva a tabela ao esquema public e reaplique os grants específicos da migração após revisar RLS e testar em banco descartável.
+
+~~~sql
+begin;
+revoke all on public.enrollment_leads from public, anon, authenticated;
+revoke insert(contact_name,phone,segment,status,follow_up,notes),
+  update(contact_name,phone,segment,status,follow_up,notes)
+  on public.enrollment_leads from authenticated;
+alter table public.enrollment_leads set schema pjr_private;
+commit;
+~~~

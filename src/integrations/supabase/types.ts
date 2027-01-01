@@ -1,5 +1,14 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
+type LeadFields = {
+  contact_name: string;
+  phone: string;
+  segment: "infantil" | "fundamental" | "medio";
+  status: "novo" | "contato" | "visita" | "matriculado" | "encerrado";
+  follow_up: string | null;
+  notes: string;
+};
+
 export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
@@ -8,6 +17,12 @@ export type Database = {
   };
   public: {
     Tables: {
+      enrollment_leads: {
+        Row: LeadFields & { id: string; created_at: string; updated_at: string };
+        Insert: LeadFields;
+        Update: Partial<LeadFields>;
+        Relationships: [];
+      };
       events: {
         Row: {
           category: Database["public"]["Enums"]["event_category"];

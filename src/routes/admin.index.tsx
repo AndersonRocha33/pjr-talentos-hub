@@ -62,6 +62,15 @@ function AdminHome() {
           </Button>
         </Link>
       </div>
+      <section className="mt-8 rounded-2xl border border-border bg-card p-6 max-w-2xl">
+        <h2 className="font-display text-2xl text-primary">Interessados em matrículas</h2>
+        <p className="my-3 text-sm text-muted-foreground">
+          Cadastre responsáveis e acompanhe os próximos retornos.
+        </p>
+        <Button variant="outline" asChild>
+          <Link to="/admin/interessados">Ver interessados</Link>
+        </Button>
+      </section>
       <PrivateDocuments />
     </div>
   );

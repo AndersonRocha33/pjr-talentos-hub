@@ -4,7 +4,7 @@ import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-r
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { GraduationCap, Home, FileText, Calendar, LogOut, ShieldAlert } from "lucide-react";
+import { GraduationCap, Home, FileText, Calendar, LogOut, ShieldAlert, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/admin")({
@@ -15,6 +15,7 @@ const items = [
   { to: "/admin" as const, label: "Início", icon: Home, exact: true },
   { to: "/admin/posts" as const, label: "Postagens", icon: FileText, exact: false },
   { to: "/admin/eventos" as const, label: "Eventos", icon: Calendar, exact: false },
+  { to: "/admin/interessados" as const, label: "Interessados", icon: Users, exact: false },
 ];
 
 function AdminLayout() {
@@ -96,7 +97,7 @@ function AdminLayout() {
         </div>
       </aside>
 
-      <div className="flex-1 flex flex-col">
+      <div className="min-w-0 flex-1 flex flex-col">
         <header className="md:hidden flex items-center justify-between px-4 h-14 bg-primary text-primary-foreground">
           <div className="font-display">Admin PJR</div>
           <Button onClick={() => supabase.auth.signOut()} size="sm" variant="outlineLight">
