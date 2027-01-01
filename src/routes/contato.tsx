@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
-import { Button } from "@/components/ui/button";
+import { InquiryForm } from "@/components/InquiryForm";
 import { whatsappLink } from "@/lib/whatsapp";
 import { Instagram, Facebook, MapPin, MessageCircle, Phone } from "lucide-react";
 
@@ -34,7 +34,7 @@ function ContatoPage() {
       <section className="container mx-auto px-4 md:px-6 py-16 grid lg:grid-cols-2 gap-10">
         <div className="space-y-5">
           <a
-            href={whatsappLink()}
+            href={whatsappLink("Olá! Gostaria de falar com a secretaria do Colégio PJR.")}
             target="_blank"
             rel="noreferrer"
             className="flex items-center gap-4 rounded-2xl bg-card border border-border p-5 hover:border-[var(--gold)]/60 transition-colors"
@@ -101,14 +101,12 @@ function ContatoPage() {
               </div>
             </div>
           </div>
-          <a href={whatsappLink()} target="_blank" rel="noreferrer">
-            <Button variant="hero" size="lg" className="w-full">
-              Falar no WhatsApp
-            </Button>
-          </a>
         </div>
 
-        <div className="rounded-2xl overflow-hidden border border-border bg-card min-h-[400px]">
+        <div className="min-w-0 row-start-1 lg:col-start-2">
+          <InquiryForm />
+        </div>
+        <div className="lg:col-span-2 rounded-2xl overflow-hidden border border-border bg-card min-h-[400px]">
           <iframe
             title="Localização Colégio PJR"
             src="https://www.google.com/maps?q=Fortaleza,+CE&output=embed"

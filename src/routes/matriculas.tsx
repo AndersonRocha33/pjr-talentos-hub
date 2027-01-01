@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { whatsappLink } from "@/lib/whatsapp";
-import { CheckCircle2, MessageCircle } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
+import { InquiryForm } from "@/components/InquiryForm";
 
 export const Route = createFileRoute("/matriculas")({
   head: () => ({
@@ -33,17 +34,18 @@ function MatriculasPage() {
             humana.
           </p>
           <div className="mt-10">
-            <a href={whatsappLink()} target="_blank" rel="noreferrer">
-              <Button variant="hero" size="xl">
-                <MessageCircle className="h-5 w-5" /> Conversar pelo WhatsApp
-              </Button>
-            </a>
+            <Button variant="hero" size="xl" asChild>
+              <a href="#consulta">Consultar vagas</a>
+            </Button>
           </div>
         </div>
       </section>
 
       <section className="container mx-auto px-4 md:px-6 py-20 max-w-3xl">
-        <h2 className="font-display text-3xl text-primary text-center">Por que escolher o PJR?</h2>
+        <InquiryForm enrollment />
+        <h2 className="mt-14 font-display text-3xl text-primary text-center">
+          Por que escolher o PJR?
+        </h2>
         <ul className="mt-10 grid sm:grid-cols-2 gap-5">
           {[
             "Tradição e experiência em educação básica",
@@ -68,11 +70,11 @@ function MatriculasPage() {
           <p className="mt-2 text-primary-foreground/80">
             Nossa equipe está à disposição para receber sua família.
           </p>
-          <a href={whatsappLink()} target="_blank" rel="noreferrer" className="inline-block mt-6">
-            <Button variant="hero" size="xl">
-              Falar agora no WhatsApp
-            </Button>
-          </a>
+          <Button variant="hero" size="xl" className="mt-6 px-4 sm:px-10" asChild>
+            <a href={whatsappLink()} target="_blank" rel="noreferrer">
+              Falar no WhatsApp
+            </a>
+          </Button>
         </div>
       </section>
     </SiteLayout>
