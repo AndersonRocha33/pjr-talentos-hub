@@ -1,5 +1,5 @@
-import { compareDates } from "@/lib/calendar";
-import { MAIN_EVENTS } from "@/lib/site-data";
+import { compareDates, excludedFixedIds } from "@/lib/calendar";
+import { FixedCalendar } from "@/components/FixedCalendar";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -28,6 +28,7 @@ function EventsList() {
     const { data } = await supabase
       .from("events")
       .select("id,title,event_date,category,featured")
+      .not("id", "in", excludedFixedIds)
       .order("event_date", { ascending: true, nullsFirst: false });
     setItems(((data ?? []) as Ev[]).sort(compareDates));
     setLoading(false);
@@ -60,19 +61,7 @@ function EventsList() {
         </Link>
       </div>
 
-      <details className="mb-6 rounded-2xl border border-border bg-card p-5">
-        <summary className="cursor-pointer font-semibold text-primary">
-          Calendário fixo da escola ({MAIN_EVENTS.length} eventos)
-        </summary>
-        <ul className="mt-3 divide-y">
-          {MAIN_EVENTS.map((e) => (
-            <li key={e.title} className="grid gap-1 py-2 text-sm sm:grid-cols-[9rem_1fr]">
-              <span className="font-semibold text-primary">{e.month}</span>
-              {e.title}
-            </li>
-          ))}
-        </ul>
-      </details>
+      <FixedCalendar />
       <div className="rounded-2xl bg-card border border-border overflow-hidden">
         {loading ? (
           <div className="p-8 text-muted-foreground">Carregando…</div>

@@ -26,3 +26,17 @@ test("eventos cadastrados entram no mês correto, sem data no fim", () => {
   expect(calendar.slice(4, 6).map((e) => e.month)).toEqual(["12/04/2031", "20/04/2030"]);
   expect(calendar.at(-1)?.id).toBe("0");
 });
+
+test("edição substitui um único cartão e não exibe o ano de referência", () => {
+  const edited = {
+    id: MAIN_EVENTS[19].id,
+    title: "Feira de Ciências",
+    image: null,
+    description: "Projetos",
+    event_date: "2000-04-01",
+  };
+  const calendar = annualCalendar([edited]);
+  expect(calendar).toHaveLength(20);
+  expect(calendar[4]).toMatchObject({ title: "Feira de Ciências", month: "Abril" });
+  expect(annualCalendar([{ ...edited, event_date: null }]).at(-1)?.month).toBe("Mês a definir");
+});

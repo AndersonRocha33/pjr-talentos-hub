@@ -111,8 +111,38 @@ export async function validatePanel(email, password, visitor) {
     console.log(
       "Postagem validada com imagem, rascunho privado, edição, publicação, leitura e exclusão.",
     );
-    stage = "criar evento";
+    stage = "edição do calendário fixo";
     await page.goto("/admin/eventos");
+    const fixed = page.locator("details").filter({ hasText: "Calendário fixo da escola" });
+    await fixed.locator("summary").click();
+    const fixedForm = page.getByRole("dialog");
+    await fixed.getByRole("button", { name: "Editar Feira do Conhecimento" }).click();
+    await fixedForm.getByLabel("Título").fill("Feira de Ciências");
+    await fixedForm.getByLabel("Mês").selectOption({ label: "Abril" });
+    await fixedForm.getByLabel("Descrição").fill("Projetos científicos");
+    await fixedForm.getByText("Salvar alterações").click();
+    await expect(fixed.locator("li").nth(4)).toContainText("Feira de Ciências");
+    stage = "calendário fixo no site";
+    await guest.goto("/");
+    await guest.getByRole("heading", { name: "Feira de Ciências" }).waitFor();
+    await guest.goto("/eventos");
+    const science = guest.locator("article").filter({ hasText: "Feira de Ciências" });
+    await expect(science).toContainText("Projetos científicos");
+    await expect(guest.getByText("Feira do Conhecimento", { exact: true })).toHaveCount(0);
+    stage = "reedição do evento fixo";
+    await page.reload();
+    if (!(await fixed.locator("ul").isVisible())) {
+      if ((await fixed.getAttribute("open")) === null) await fixed.locator("summary").click();
+    }
+    await fixed.getByRole("button", { name: "Editar Feira de Ciências" }).click();
+    await expect(fixedForm.getByLabel("Descrição")).toHaveValue("Projetos científicos");
+    await fixedForm.getByLabel("Mês").selectOption({ label: "Mês a definir" });
+    await fixedForm.getByText("Salvar alterações").click();
+    await expect(fixed.locator("li").last()).toContainText("Feira de Ciências");
+    await guest.reload();
+    await expect(science).toContainText("Mês a definir");
+    await expect(guest.locator("article")).toHaveCount(20);
+    stage = "criar evento";
     await page.locator('a[href="/admin/eventos/novo"]').click();
     await title.fill("Oficina de leitura");
     await form.locator("textarea").fill("Encontro literário");

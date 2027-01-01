@@ -14,7 +14,8 @@ import {
 import { SiteLayout } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { whatsappLink } from "@/lib/whatsapp";
-import { SEGMENTS, MAIN_EVENTS } from "@/lib/site-data";
+import { SEGMENTS } from "@/lib/site-data";
+import { fixedCalendar, fixedIds } from "@/lib/calendar";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/")({
@@ -32,8 +33,16 @@ type Post = {
 
 function HomePage() {
   const [posts, setPosts] = useState<Post[]>([]);
+  const [calendar, setCalendar] = useState(() => fixedCalendar([]));
 
   useEffect(() => {
+    supabase
+      .from("events")
+      .select("id,title,description,event_date")
+      .in("id", fixedIds)
+      .then(({ data }) => {
+        if (data) setCalendar(fixedCalendar(data));
+      });
     supabase
       .from("posts")
       .select("id,title,slug,excerpt,cover_image,created_at")
@@ -238,9 +247,9 @@ function HomePage() {
           </Link>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {MAIN_EVENTS.slice(0, 8).map((e) => (
+          {calendar.slice(0, 8).map((e) => (
             <div
-              key={e.title}
+              key={e.id}
               className="rounded-xl bg-card border border-border p-5 hover:border-[var(--highlight)]/60 transition-colors"
             >
               <div className="text-xs font-semibold text-[var(--highlight)] uppercase tracking-wider">

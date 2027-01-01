@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { FileText, Calendar, Plus } from "lucide-react";
 import { PrivateDocuments } from "@/components/PrivateDocuments";
+import { excludedFixedIds } from "@/lib/calendar";
 
 export const Route = createFileRoute("/admin/")({
   component: AdminHome,
@@ -14,7 +15,10 @@ function AdminHome() {
   useEffect(() => {
     Promise.all([
       supabase.from("posts").select("*", { count: "exact", head: true }),
-      supabase.from("events").select("*", { count: "exact", head: true }),
+      supabase
+        .from("events")
+        .select("*", { count: "exact", head: true })
+        .not("id", "in", excludedFixedIds),
     ]).then(([p, e]) => setStats({ posts: p.count ?? 0, events: e.count ?? 0 }));
   }, []);
 

@@ -1,4 +1,5 @@
 import { uploadPublicImage } from "@/lib/media";
+import { isFixed } from "@/lib/calendar";
 import { publication } from "@/lib/media-validation";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -39,6 +40,10 @@ function EventEditor() {
 
   useEffect(() => {
     if (isNew) return;
+    if (isFixed(id)) {
+      nav({ to: "/admin/eventos", replace: true });
+      return;
+    }
     supabase
       .from("events")
       .select("*")
