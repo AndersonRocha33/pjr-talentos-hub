@@ -10,7 +10,7 @@ for (const width of [375, 1366]) {
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(page.locator("main")).not.toContainText("100%");
-    await page.getByRole("link", { name: /Ensino Médio Preparação/ }).click();
+    await page.locator('main a[href="/segmentos#medio"]').click();
     await expect(page).toHaveURL(/segmentos#medio$/);
     await expect(page.locator("#medio h2")).toHaveText("Ensino Médio");
     await page.getByRole("link", { name: "Privacidade", exact: true }).click();

@@ -134,20 +134,21 @@ function HomePage() {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            {[
-              { v: "Educação Infantil", l: "Aprender brincando", hash: "infantil" },
-              { v: "Ensino Fundamental", l: "Leitura, escrita e autonomia", hash: "fundamental" },
-              { v: "Ensino Médio", l: "Preparação para o futuro", hash: "medio" },
-              { v: "Visite o PJR", l: "Fale com a secretaria", hash: undefined },
-            ].map((s) => (
+            {(
+              [
+                { title: "Eventos", detail: "Veja o calendário escolar", to: "/eventos" },
+                { title: "Galeria", detail: "Conheça a escola em fotos", to: "/galeria" },
+                { title: "Dia a dia", detail: "Leia as novidades", to: "/blog" },
+                { title: "Visite o PJR", detail: "Fale com a secretaria", to: "/contato" },
+              ] as const
+            ).map((s) => (
               <Link
-                to={s.hash ? "/segmentos" : "/contato"}
-                hash={s.hash}
-                key={s.l}
+                to={s.to}
+                key={s.to}
                 className="min-w-0 rounded-2xl bg-card border border-border p-3 sm:p-6 shadow-[var(--shadow-soft)] hover:border-[var(--gold)]"
               >
-                <div className="font-display text-lg sm:text-2xl text-primary">{s.v}</div>
-                <div className="mt-1 text-sm text-muted-foreground">{s.l}</div>
+                <div className="font-display text-lg sm:text-2xl text-primary">{s.title}</div>
+                <div className="mt-1 text-sm text-muted-foreground">{s.detail}</div>
               </Link>
             ))}
           </div>
@@ -170,6 +171,7 @@ function HomePage() {
               <Link
                 key={s.slug}
                 to="/segmentos"
+                hash={s.slug}
                 className="group rounded-2xl bg-card border border-border p-7 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-elegant)] hover:-translate-y-1 transition-all"
               >
                 <div className="text-xs uppercase tracking-wider text-[var(--gold)] font-semibold">
