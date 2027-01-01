@@ -14,6 +14,7 @@ for (const width of [375, 1366]) {
       });
       await page.goto(path);
       const form = page.getByRole("form");
+      if (enrollment) await form.getByLabel("Conversar pelo WhatsApp").check();
       const review = form.getByRole("button", { name: "Revisar mensagem" });
       const link = form.getByRole("link", { name: "Abrir WhatsApp" });
       const message = form.getByRole("textbox");
